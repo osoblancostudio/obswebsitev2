@@ -48,7 +48,7 @@ void main(){
  gl_FragColor = vec4(mix(pr.rgb, u.rgb, pick), clamp(pr.a*pow(0.965, uStep) + pick*0.08, 0.0, 1.0));
 }`;
 const STROKE = `precision highp float;` + LIB + `
-uniform sampler2D uState, uLoad, uProt; uniform vec2 uA, uB, uNrm; uniform float uR, uK, uSeed;
+uniform sampler2D uState, uLoad, uProt; uniform vec2 uA, uB, uNrm; uniform float uR, uK, uSeed, uStep;
 vec4 st(vec2 t){ return texture2D(uState, t/uRes); }
 float keep(vec2 t){ return 1.0 - texture2D(uProt, paintUV(t)).r; }
 void main(){
@@ -56,15 +56,18 @@ void main(){
  float h = clamp(dot(p - uA, ab)/max(dot(ab, ab), 1e-4), 0.0, 1.0); vec2 q = p - (uA + ab*h);
  float side = clamp(dot(q, uNrm)/uR, -1.0, 1.0);                 // across the brush, which turns smoothly rather than snapping
  float edge = 1.0 + 0.14*snoise(p*0.03 + uSeed) + 0.05*snoise(p*0.12);
- float foot = 1.0 - smoothstep(0.78, 1.0, length(q)/(uR*edge));
+ float foot = 1.0 - smoothstep(0.62, 1.0, length(q)/(uR*edge));
  vec4 cur = st(p);
  if (foot <= 0.0) { gl_FragColor = cur; return; }
  float u = side*0.5 + 0.5, bh = hash(vec2(floor(u*14.0), uSeed));
  vec4 L = texture2D(uLoad, vec2(u, 0.5)); float amt = L.a*(0.6 + 0.4*bh);
  float kp = keep(p);
- // the existing wet paint is pushed along by the bristles
- vec2 bp = p - dir*min(length(ab), 2.0); vec4 behind = st(bp); float push = foot*0.3*kp*keep(bp);
- vec3 base = mix(cur.rgb, behind.rgb, push); float hb = mix(cur.a, behind.a, push);
+ // the wet paint under the bristles is dragged along with them: each bristle pulls the paint from just behind it,
+ // so the painted texture streaks out in the stroke's direction; near the rims it is shoved sideways into a bank
+ float sgn = side >= 0.0 ? 1.0 : -1.0, bank = smoothstep(0.55, 0.95, abs(side));
+ vec2 from = p - dir*uStep*(0.8 + 0.5*bh) - uNrm*sgn*bank*min(uStep, uR*0.08);
+ vec4 behind = st(from); float drag = foot*foot*kp*keep(from)*(0.55 + 0.35*bh)*clamp(uK*1.6, 0.0, 1.0);
+ vec3 base = mix(cur.rgb, behind.rgb, drag); float hb = mix(cur.a, behind.a, drag);
  // a loaded brush covers everything; as it runs dry it only catches the raised peaks (dry brush)
  float thr = 0.62 - amt*0.7, surf = hb + 0.04*snoise(p*0.35 + uSeed);
  float cover = smoothstep(thr - 0.05, thr + 0.05, surf);
@@ -73,14 +76,15 @@ void main(){
  dep *= 0.5 + 0.5*streak;
  // the carried paint shifts the colour here towards its own, keeping the fine light and shade of the paint surface
  vec3 here = localCol(uState, p, uR*0.35);
- vec3 rgb = clamp(base + (L.rgb*(0.97 + 0.06*bh) - here)*dep, 0.0, 1.0);
+ vec3 shift = (L.rgb - here)*dep; shift = vec3(dot(shift, vec3(0.3333)))*0.35 + shift*0.65;   // lean towards an even shift so no coloured fringes appear
+ vec3 rgb = clamp(base + shift, 0.0, 1.0);
  // thickness: uneven combed ridges, lumps, paint piled at the rims, a scraped track where the brush runs dry
  float comb = 0.5 + 0.5*cos(6.28318*(u*14.0 - 0.5 + 0.35*snoise(vec2(u*9.0, uSeed))));
  float fine = snoise(vec2(u*22.0, uSeed + 3.0));
  float lump = snoise(p*0.02 + uSeed)*0.6 + snoise(p*0.06 - uSeed)*0.4;
- float tgt = 0.47 + amt*0.1 + (comb - 0.5)*0.14*(0.4 + 0.6*amt)*(0.6 + 0.8*bh) + fine*0.02 + lump*0.045*amt;
- float rim = exp(-pow((abs(side) - 0.95)/0.09, 2.0))*foot;
- float ht = mix(hb, tgt, dep) + rim*0.035*uK*kp - (1.0 - amt)*0.04*foot*uK*kp*(1.0 - cover);
+ float tgt = 0.47 + amt*0.1 + (comb - 0.5)*0.08*(0.4 + 0.6*amt)*(0.6 + 0.8*bh) + fine*0.012 + lump*0.045*amt;
+ float rim = exp(-pow((abs(side) - 0.95)/0.11, 2.0))*foot;
+ float ht = mix(hb, tgt, dep) + rim*0.045*uK*kp - (1.0 - amt)*0.04*foot*uK*kp*(1.0 - cover);
  gl_FragColor = vec4(rgb, clamp(ht, 0.1, 0.9));
 }`;
 // touched paint settles back to the painting; deterministic, at least one 8-bit step at a time
@@ -91,24 +95,26 @@ void main(){ vec2 t = gl_FragCoord.xy/uRes; vec4 c = texture2D(uState, t), o = t
 // what you see: the paint under a slowly moving gallery light
 const SHOW = `precision highp float;` + LIB + `
 uniform sampler2D uState, uBase, uProt; uniform float uT;
-float dh(vec2 px){ vec2 t = px/uRes; return texture2D(uState, t).a - texture2D(uBase, t).a; }
-float relief(vec2 px){ vec4 c = texture2D(uState, px/uRes);
- float d = (dh(px)*2.0 + dh(px + vec2(1.5, 0.0)) + dh(px - vec2(1.5, 0.0)) + dh(px + vec2(0.0, 1.5)) + dh(px - vec2(0.0, 1.5)))/6.0;
- return dot(c.rgb, vec3(0.299, 0.587, 0.114)) + d*4.5; }
+// height of the paint: the painting's own thickness map plus what brushing has added or scraped away
+float hgt(vec2 px){ vec2 t = px/uRes; vec4 c = texture2D(uState, t); float a0 = texture2D(uBase, t).a; return a0*1.6 + (c.a - a0)*0.9 + dot(c.rgb, vec3(0.299, 0.587, 0.114))*0.5; }
 void main(){
- vec2 px = gl_FragCoord.xy, t = px/uRes; vec3 col = texture2D(uState, t).rgb;
+ vec2 px = gl_FragCoord.xy, t = px/uRes; vec4 c = texture2D(uState, t); vec3 col = c.rgb;
  float keep = 1.0 - texture2D(uProt, paintUV(px)).r;
- float l0 = relief(px), lx = relief(px + vec2(1.0, 0.0)), ly = relief(px + vec2(0.0, 1.0));
- vec3 Nn = normalize(vec3((l0 - lx)*7.0, (l0 - ly)*7.0, 1.0));
- // the light circles the canvas slowly, so the ridges catch and release it
- float a = uT*0.11; vec3 L = normalize(vec3(cos(a)*0.62, sin(a*0.8)*0.4 - 0.32, 1.0));
- col *= 1.0 + 0.3*(dot(Nn, L) - L.z)*keep;
- // a broad, faint sheen drifts across the painting now and then
- vec2 pu = paintUV(px); float band = (pu.x*0.85 - pu.y*0.55) - fract(uT/46.0)*2.6 + 0.6;
- col *= 1.0 + 0.045*exp(-band*band*9.0)*(0.6 + 0.4*dot(Nn, normalize(vec3(0.4, 0.3, 1.0))));
- // freshly brushed paint is still wet: its ridges carry a soft gloss
- float wet = clamp(abs(texture2D(uState, t).a - texture2D(uBase, t).a)*12.0, 0.0, 1.0)*keep; vec3 Hv = normalize(L + vec3(0.0, 0.0, 1.0));
- col += vec3(1.0, 0.98, 0.94)*pow(max(dot(Nn, Hv), 0.0), 22.0)*0.1*wet;
+ float e = 1.5, hx = hgt(px + vec2(e, 0.0)) - hgt(px - vec2(e, 0.0)), hy = hgt(px + vec2(0.0, e)) - hgt(px - vec2(0.0, e));
+ vec3 Nn = normalize(vec3(-hx*3.2, -hy*3.2, 1.0));
+ // a studio lamp drifts slowly over the canvas: a soft pool of warm light, raking low across the paint
+ float asp = uRes.x/uRes.y; vec2 uv = vec2(t.x*asp, t.y);
+ vec2 lp = vec2((0.5 + 0.34*cos(uT*0.19) + 0.08*cos(uT*0.07))*asp, 0.58 + 0.22*sin(uT*0.15));
+ vec2 d = lp - uv; float pool = exp(-dot(d, d)/0.16);
+ vec3 L = normalize(vec3(d*1.4, 0.45)), Hv = normalize(L + vec3(0.0, 0.0, 1.0));
+ float rake = dot(Nn, L) - dot(vec3(0.0, 0.0, 1.0), L);                        // relief seen in the raking light
+ float spec = pow(max(dot(Nn, Hv), 0.0), 26.0);
+ vec3 lamp = vec3(1.0, 0.965, 0.9);
+ col *= mix(1.0, 0.9 + 0.2*pool, keep)*(1.0 + (0.34 + 0.22*pool)*rake*keep);
+ col += lamp*spec*(0.03 + 0.08*pool)*keep;
+ // freshly brushed paint is still wet: its ridges carry more gloss
+ float wet = clamp(abs(c.a - texture2D(uBase, t).a)*10.0, 0.0, 1.0)*keep;
+ col += lamp*pow(max(dot(Nn, Hv), 0.0), 30.0)*0.05*wet;
  gl_FragColor = vec4(col, 1.0);
 }`;
 const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
@@ -166,7 +172,7 @@ addEventListener('pointerdown', (e) => { pos = null; aimAt(e.clientX, e.clientY)
 document.documentElement.addEventListener('pointerleave', () => { aim = null; });
 function brush(now, dt) {
   if (!ready || reduce || !pos) return;
-  const goal = aim || pos, w = 9, R = 18*dpr;          // spring rate: about a fifth of a second behind the cursor
+  const goal = aim || pos, w = 9, R = 28*dpr;          // spring rate: about a fifth of a second behind the cursor
   // critically damped follow, in small steps so it stays smooth
   const steps = Math.max(1, Math.ceil(dt/0.004)), h = dt/steps;
   for (let k = 0; k < steps; k++) {
@@ -192,7 +198,7 @@ function brush(now, dt) {
 let acc = [], gap = 0;
 function paint(A, B, pr, d, R) {
   gap += Math.hypot(B[0] - A[0], B[1] - A[1]); const r = R*(0.55 + 0.45*pr);
-  if (gap < r*0.12) return; const step = gap/(2*r); gap = 0;
+  if (gap < r*0.1) return; const step = gap/(2*r), stepPx = gap; gap = 0;
   // the bristles pick up what is under them and give up some of their paint
   const src = loads[cur], dst = loads[1 - cur];
   use(P.load); gl.bindFramebuffer(gl.FRAMEBUFFER, dst.f); gl.viewport(0, 0, N, 1); tex(1, state.t); tex(5, src.t); tex(2, prot);
@@ -202,7 +208,7 @@ function paint(A, B, pr, d, R) {
   const S = stroke0 || A; stroke0 = B;
   const box = [Math.min(S[0], B[0]) - r - 4, Math.min(S[1], B[1]) - r - 4, Math.max(S[0], B[0]) + r + 4, Math.max(S[1], B[1]) + r + 4];
   pass(P.stroke, box, () => { gl.uniform1i(U(P.stroke, 'uProt'), 2); gl.uniform1i(U(P.stroke, 'uLoad'), 5); gl.uniform2f(U(P.stroke, 'uA'), S[0], S[1]); gl.uniform2f(U(P.stroke, 'uB'), B[0], B[1]);
-    gl.uniform2f(U(P.stroke, 'uNrm'), -d[1], d[0]); gl.uniform1f(U(P.stroke, 'uR'), r); gl.uniform1f(U(P.stroke, 'uK'), 0.6*pr); gl.uniform1f(U(P.stroke, 'uSeed'), seed); });
+    gl.uniform2f(U(P.stroke, 'uNrm'), -d[1], d[0]); gl.uniform1f(U(P.stroke, 'uR'), r); gl.uniform1f(U(P.stroke, 'uK'), 0.6*pr); gl.uniform1f(U(P.stroke, 'uSeed'), seed); gl.uniform1f(U(P.stroke, 'uStep'), Math.max(1, stepPx)); });
   dirty = dirty ? [Math.min(dirty[0], box[0]), Math.min(dirty[1], box[1]), Math.max(dirty[2], box[2]), Math.max(dirty[3], box[3])] : box.slice();
   lastStroke = performance.now();
 }
@@ -221,5 +227,5 @@ const frame = (now) => {
 };
 addEventListener('resize', layout);
 layout(); requestAnimationFrame(frame);
-window.__hero = { freeze: (t) => { fixedT = t; }, brush: aimAt, lift: () => { aim = null; } };   // for checking frames
+window.__hero = { freeze: (t) => { fixedT = t; }, brush: aimAt, lift: () => { aim = null; pos = null; } };   // for checking frames
 })();
