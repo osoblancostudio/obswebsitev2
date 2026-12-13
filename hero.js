@@ -59,7 +59,7 @@ void main(){
  float foot = 1.0 - smoothstep(0.62, 1.0, length(q)/(uR*edge));
  vec4 cur = st(p);
  if (foot <= 0.0) { gl_FragColor = cur; return; }
- float u = side*0.5 + 0.5, bh = hash(vec2(floor(u*14.0), uSeed));
+ float u = side*0.5 + 0.5, bh = hash(vec2(floor(u*11.0), uSeed));
  vec4 L = texture2D(uLoad, vec2(u, 0.5)); float amt = L.a*(0.6 + 0.4*bh);
  float kp = keep(p);
  // the wet paint under the bristles is dragged along with them: each bristle pulls the paint from just behind it,
@@ -78,13 +78,19 @@ void main(){
  vec3 here = localCol(uState, p, uR*0.35);
  vec3 shift = (L.rgb - here)*dep; shift = vec3(dot(shift, vec3(0.3333)))*0.35 + shift*0.65;   // lean towards an even shift so no coloured fringes appear
  vec3 rgb = clamp(base + shift, 0.0, 1.0);
+ // the brush reshapes the surface: the old ridges (baked into the photo as light and shade) are flattened out,
+ // and the new structure is built in thickness below, to be lit afresh
+ vec3 flatCol = localCol(uState, p, uR*0.2) + shift;
+ rgb = mix(rgb, flatCol, clamp(foot*0.5*uK*1.6*kp, 0.0, 1.0));
  // thickness: uneven combed ridges, lumps, paint piled at the rims, a scraped track where the brush runs dry
- float comb = 0.5 + 0.5*cos(6.28318*(u*14.0 - 0.5 + 0.35*snoise(vec2(u*9.0, uSeed))));
+ float comb = 0.5 + 0.5*cos(6.28318*(u*11.0 - 0.5 + 0.35*snoise(vec2(u*9.0, uSeed))));
  float fine = snoise(vec2(u*22.0, uSeed + 3.0));
  float lump = snoise(p*0.02 + uSeed)*0.6 + snoise(p*0.06 - uSeed)*0.4;
- float tgt = 0.47 + amt*0.1 + (comb - 0.5)*0.08*(0.4 + 0.6*amt)*(0.6 + 0.8*bh) + fine*0.012 + lump*0.045*amt;
+ float tgt = 0.5 + amt*0.1 + (comb - 0.5)*0.17*(0.5 + 0.5*amt)*(0.6 + 0.8*bh) + fine*0.02 + lump*0.05*amt;
  float rim = exp(-pow((abs(side) - 0.95)/0.11, 2.0))*foot;
- float ht = mix(hb, tgt, dep) + rim*0.045*uK*kp - (1.0 - amt)*0.04*foot*uK*kp*(1.0 - cover);
+ // paint is shoved ahead of the brush; where the brush stops, that bow wave stays as a pile
+ float front = smoothstep(0.0, 0.5, dot(p - uB, dir)/uR)*(1.0 - smoothstep(0.5, 1.0, dot(p - uB, dir)/uR))*(1.0 - abs(side));
+ float ht = mix(hb, tgt, clamp(dep + foot*0.35*uK, 0.0, 1.0)) + rim*0.07*uK*kp + front*0.09*uK*kp - (1.0 - amt)*0.04*foot*uK*kp*(1.0 - cover);
  gl_FragColor = vec4(rgb, clamp(ht, 0.1, 0.9));
 }`;
 // touched paint settles back to the painting; deterministic, at least one 8-bit step at a time
@@ -96,7 +102,7 @@ void main(){ vec2 t = gl_FragCoord.xy/uRes; vec4 c = texture2D(uState, t), o = t
 const SHOW = `precision highp float;` + LIB + `
 uniform sampler2D uState, uBase, uProt; uniform float uT;
 // height of the paint: the painting's own thickness map plus what brushing has added or scraped away
-float hgt(vec2 px){ vec2 t = px/uRes; vec4 c = texture2D(uState, t); float a0 = texture2D(uBase, t).a; return a0*1.6 + (c.a - a0)*0.9 + dot(c.rgb, vec3(0.299, 0.587, 0.114))*0.5; }
+float hgt(vec2 px){ vec2 t = px/uRes; vec4 c = texture2D(uState, t); float a0 = texture2D(uBase, t).a; return a0*1.6 + (c.a - a0)*8.0 + dot(c.rgb, vec3(0.299, 0.587, 0.114))*0.5; }
 void main(){
  vec2 px = gl_FragCoord.xy, t = px/uRes; vec4 c = texture2D(uState, t); vec3 col = c.rgb;
  float keep = 1.0 - texture2D(uProt, paintUV(px)).r;
@@ -104,17 +110,19 @@ void main(){
  vec3 Nn = normalize(vec3(-hx*3.2, -hy*3.2, 1.0));
  // a studio lamp drifts slowly over the canvas: a soft pool of warm light, raking low across the paint
  float asp = uRes.x/uRes.y; vec2 uv = vec2(t.x*asp, t.y);
- vec2 lp = vec2((0.5 + 0.34*cos(uT*0.19) + 0.08*cos(uT*0.07))*asp, 0.58 + 0.22*sin(uT*0.15));
- vec2 d = lp - uv; float pool = exp(-dot(d, d)/0.16);
+ vec2 lp = vec2((0.5 + 0.42*cos(uT*0.26) + 0.06*cos(uT*0.09))*asp, 0.55 + 0.3*sin(uT*0.21));
+ vec2 d = lp - uv; float pool = exp(-dot(d, d)/0.11);
  vec3 L = normalize(vec3(d*1.4, 0.45)), Hv = normalize(L + vec3(0.0, 0.0, 1.0));
  float rake = dot(Nn, L) - dot(vec3(0.0, 0.0, 1.0), L);                        // relief seen in the raking light
  float spec = pow(max(dot(Nn, Hv), 0.0), 26.0);
  vec3 lamp = vec3(1.0, 0.965, 0.9);
- col *= mix(1.0, 0.9 + 0.2*pool, keep)*(1.0 + (0.34 + 0.22*pool)*rake*keep);
- col += lamp*spec*(0.03 + 0.08*pool)*keep;
+ col *= mix(0.98, 0.8 + 0.36*pool, keep)*(1.0 + (0.32 + 0.4*pool)*rake*keep);
+ col += lamp*spec*(0.025 + 0.1*pool)*keep;
  // freshly brushed paint is still wet: its ridges carry more gloss
- float wet = clamp(abs(c.a - texture2D(uBase, t).a)*10.0, 0.0, 1.0)*keep;
- col += lamp*pow(max(dot(Nn, Hv), 0.0), 30.0)*0.05*wet;
+ float fr = abs(c.a - texture2D(uBase, t).a) + abs(hgt(px + vec2(3.0, 0.0)) - hgt(px - vec2(3.0, 0.0)))*0.0;
+ float wet = clamp(fr*10.0, 0.0, 1.0)*keep;
+ // fresh, wet paint: its new ridges carry a soft sheen, so the brush lines read even in the dark navy
+ col += lamp*(pow(max(dot(Nn, Hv), 0.0), 14.0)*0.22 + max(dot(Nn, L) - L.z, 0.0)*0.38)*wet*(0.6 + 0.4*pool);
  gl_FragColor = vec4(col, 1.0);
 }`;
 const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
@@ -136,8 +144,8 @@ loads.forEach((F) => size(F, N, 1)); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 let TW = 0, got = 0, ready = false;
 const image = (t, src, fmt, onload) => { const im = new Image(); im.onload = () => { tex(0, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, im); params(); if (onload) onload(im); if (++got === 3) prepare(); }; im.src = src; };
 const big = Math.max(screen.width, screen.height)*(devicePixelRatio || 1) > 2200 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096;
-image(orig, big ? 'assets/hero-4k.jpg' : 'assets/hero-2k.jpg', gl.RGB, (im) => { TW = im.naturalWidth; });
-image(h0, 'assets/thickness.jpg', gl.LUMINANCE); image(prot, 'assets/protect.png', gl.LUMINANCE);
+image(orig, big ? 'assets/hero-4k.jpg?v=6' : 'assets/hero-2k.jpg?v=6', gl.RGB, (im) => { TW = im.naturalWidth; });
+image(h0, 'assets/thickness.jpg?v=6', gl.LUMINANCE); image(prot, 'assets/protect.png?v=6', gl.LUMINANCE);
 
 function layout() {
   vw = innerWidth; vh = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
@@ -192,8 +200,8 @@ function brush(now, dt) {
   let seg = []; const flush = () => { seg.forEach(([A, B, pr, d]) => paint(A, B, pr, d, R)); seg = []; };
   acc.forEach((x) => seg.push(x)); acc = []; flush();
   if (Math.hypot(vel[0], vel[1]) < 2 && !aim) pos = null;
-  if (dirty) { if (now - lastStroke > 40000) dirty = null;
-    else pass(P.heal, dirty, () => { gl.uniform1i(U(P.heal, 'uBase'), 3); gl.uniform1f(U(P.heal, 'uRate'), now - lastStroke < 1800 ? 0 : 0.0045); }); }
+  if (dirty) { if (now - lastStroke > 120000) dirty = null;
+    else pass(P.heal, dirty, () => { gl.uniform1i(U(P.heal, 'uBase'), 3); gl.uniform1f(U(P.heal, 'uRate'), now - lastStroke < 10000 ? 0 : 0.0012); }); }
 }
 let acc = [], gap = 0;
 function paint(A, B, pr, d, R) {
