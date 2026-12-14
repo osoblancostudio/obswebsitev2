@@ -144,8 +144,8 @@ loads.forEach((F) => size(F, N, 1)); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 let TW = 0, got = 0, ready = false;
 const image = (t, src, fmt, onload) => { const im = new Image(); im.onload = () => { tex(0, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, im); params(); if (onload) onload(im); if (++got === 3) prepare(); }; im.src = src; };
 const big = Math.max(screen.width, screen.height)*(devicePixelRatio || 1) > 2200 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096;
-image(orig, big ? 'assets/hero-4k.jpg?v=6' : 'assets/hero-2k.jpg?v=6', gl.RGB, (im) => { TW = im.naturalWidth; });
-image(h0, 'assets/thickness.jpg?v=6', gl.LUMINANCE); image(prot, 'assets/protect.png?v=6', gl.LUMINANCE);
+image(orig, big ? 'assets/hero-4k.jpg?v=7' : 'assets/hero-2k.jpg?v=7', gl.RGB, (im) => { TW = im.naturalWidth; });
+image(h0, 'assets/thickness.jpg?v=7', gl.LUMINANCE); image(prot, 'assets/protect.png?v=7', gl.LUMINANCE);
 
 function layout() {
   vw = innerWidth; vh = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
@@ -200,10 +200,14 @@ function brush(now, dt) {
   let seg = []; const flush = () => { seg.forEach(([A, B, pr, d]) => paint(A, B, pr, d, R)); seg = []; };
   acc.forEach((x) => seg.push(x)); acc = []; flush();
   if (Math.hypot(vel[0], vel[1]) < 2 && !aim) pos = null;
-  if (dirty) { if (now - lastStroke > 120000) dirty = null;
-    else pass(P.heal, dirty, () => { gl.uniform1i(U(P.heal, 'uBase'), 3); gl.uniform1f(U(P.heal, 'uRate'), now - lastStroke < 10000 ? 0 : 0.0012); }); }
 }
-let acc = [], gap = 0;
+// strokes hold exactly as painted for 4 seconds, then settle back over about 3 seconds
+function settle(now, dt) {
+  if (!ready || !dirty) return;
+  if (now - lastStroke > HOLD_MS + 8000) { dirty = null; return; }
+  if (now - lastStroke > HOLD_MS) pass(P.heal, dirty, () => { gl.uniform1i(U(P.heal, 'uBase'), 3); gl.uniform1f(U(P.heal, 'uRate'), 1 - Math.pow(0.27, dt)); });
+}
+let acc = [], gap = 0; const HOLD_MS = 4000;
 function paint(A, B, pr, d, R) {
   gap += Math.hypot(B[0] - A[0], B[1] - A[1]); const r = R*(0.55 + 0.45*pr);
   if (gap < r*0.1) return; const step = gap/(2*r), stepPx = gap; gap = 0;
@@ -228,7 +232,7 @@ const frame = (now) => {
   const dt = Math.min(0.05, (now - prevNow)/1000) || 0.016; prevNow = now;
   const t = fixedT !== null ? fixedT : reduce ? 0 : (now - t0)/1000;
   if (!pos) stroke0 = null;
-  brush(now, dt);
+  brush(now, dt); settle(now, dt);
   if (ready) { use(P.show); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); tex(1, state.t); tex(2, prot); tex(3, base.t);
     gl.uniform1i(U(P.show, 'uState'), 1); gl.uniform1i(U(P.show, 'uProt'), 2); gl.uniform1i(U(P.show, 'uBase'), 3); gl.uniform1f(U(P.show, 'uT'), t); draw(); }
   if (!reduce || fixedT !== null) requestAnimationFrame(frame);
