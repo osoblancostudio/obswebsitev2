@@ -1,7 +1,7 @@
 // Oso Blanco v2 home: works grid/list, service filter, local clock and the floating nav.
 (() => {
 // Placeholder projects until real work is added: swap in { img: 'assets/work/....jpg' } for each.
-const TONES = { navy: ['#1b2740', '#2b3a57', 1], cream: ['#ece6da', '#ddd5c5', 0], stone: ['#c9c6bf', '#b5b1a9', 0], sage: ['#a9b2a2', '#929d8b', 0], clay: ['#b99c86', '#a3846d', 0], ink: ['#24262a', '#33363b', 1] };
+const TONES = { navy: ['#1b2740', '#2b3a57', 1], cream: ['#f2f2f2', '#e4e4e4', 0], stone: ['#cfd0d1', '#babcbe', 0], sage: ['#a8b0b6', '#939ca3', 0], clay: ['#7d8794', '#6a7480', 1], ink: ['#24262a', '#33363b', 1] };
 const WORKS = [
   ['Moon Dune', 'campaign', 'Campaign Worlds', 'navy'], ['Still Water', 'content', 'Content Production', 'cream'],
   ['Studio Index', 'digital', 'Digital Solutions', 'stone'], ['Sun Shaft', 'campaign', 'Campaign Worlds', 'clay'],

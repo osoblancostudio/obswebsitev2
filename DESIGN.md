@@ -1,13 +1,13 @@
 # Oso Blanco v2 — design system
 
-North European editorial: a warm off-white page, one grotesk (Geist) in few sizes, small meta text set in columns, hairline rules, and images edge to edge with tight gutters. The only colour comes from the work and from the bear painting.
+North European editorial: a pure white page, one grotesk (Geist) in few sizes, small meta text set in columns, hairline rules, and images edge to edge with tight gutters. The only colour comes from the work and from the bear painting.
 
 ## Tokens (`site.css :root`)
 
 | Group | Token | Value | Use |
 |---|---|---|---|
-| Colour | `--paper` | #f3f2ee | Page background |
-| | `--paper-2` | #e9e7e1 | Image placeholders, raised surfaces |
+| Colour | `--paper` | #ffffff | Page background |
+| | `--paper-2` | #f2f2f2 | Image placeholders, raised surfaces |
 | | `--ink` / `--ink-2` / `--ink-3` | #121315 / #5d6064 / #a4a6a8 | Text: primary, secondary, inactive |
 | | `--line` | ink at 12% | 1px rules |
 | | `--navy` / `--cream` | #1b2740 / #ece6da | From the painting; accents only |

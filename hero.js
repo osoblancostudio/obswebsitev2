@@ -101,29 +101,48 @@ void main(){ vec2 t = gl_FragCoord.xy/uRes; vec4 c = texture2D(uState, t), o = t
 // what you see: the paint under a slowly moving gallery light
 const SHOW = `precision highp float;` + LIB + `
 uniform sampler2D uState, uBase, uProt; uniform float uT;
-// height of the paint: the painting's own thickness map plus what brushing has added or scraped away
-float hgt(vec2 px){ vec2 t = px/uRes; vec4 c = texture2D(uState, t); float a0 = texture2D(uBase, t).a; return a0*1.6 + (c.a - a0)*8.0 + dot(c.rgb, vec3(0.299, 0.587, 0.114))*0.5; }
+// cloud motion: the paint turns slowly like a storm around the eye of the navy swirl, billows curl at the edges,
+// and the whole deck drifts along the strokes. Flow is shown with two offset phases so it moves forever without smearing.
+const vec2 IMG = vec2(1344.0, 756.0), EYE = vec2(205.0, 160.0);
+vec2 curl(vec2 p){ float e = 1.0; return vec2(snoise(p + vec2(0.0, e)) - snoise(p - vec2(0.0, e)), -(snoise(p + vec2(e, 0.0)) - snoise(p - vec2(e, 0.0))))/(2.0*e); }
+vec2 vel(vec2 P, float t){                                  // painting pixels per second, y down
+ vec2 d = P - EYE; float r = length(d), R = 260.0, k = r/R;
+ vec2 spin = vec2(d.y, -d.x)/max(r, 1.0)*3.5*2.0*k/(1.0 + k*k);              // the storm turns around its eye
+ vec2 drift = vec2(0.83, -0.55)*0.7;                                           // the deck drifts along the strokes
+ vec2 billow = curl(P/190.0 + vec2(t*0.015, -t*0.01))*2.6 + curl(P/70.0 - vec2(t*0.03, 0.0))*0.9;   // billows curl
+ return spin + drift + billow;
+}
+vec2 toScreen(vec2 dP){ return vec2(dP.x/(uMap.x*IMG.x), dP.y/(uMap.z*IMG.y)); }  // painting px -> screen px
+vec3 colAt(vec2 q){ return texture2D(uState, q/uRes).rgb; }
+vec3 meanAt(vec2 q){ return (colAt(q + vec2(5.0, 3.0)) + colAt(q - vec2(5.0, 3.0)) + colAt(q + vec2(-3.0, 5.0)) + colAt(q + vec2(3.0, -5.0)))*0.25; }
+float hgt(vec2 q){ vec2 t = q/uRes; vec4 c = texture2D(uState, t); float a0 = texture2D(uBase, t).a; return a0*1.6 + (c.a - a0)*8.0 + dot(c.rgb, vec3(0.299, 0.587, 0.114))*0.5; }
+vec3 nrm(vec2 q){ float e = 1.5, hx = hgt(q + vec2(e, 0.0)) - hgt(q - vec2(e, 0.0)), hy = hgt(q + vec2(0.0, e)) - hgt(q - vec2(0.0, e)); return normalize(vec3(-hx*3.2, -hy*3.2, 1.0)); }
 void main(){
- vec2 px = gl_FragCoord.xy, t = px/uRes; vec4 c = texture2D(uState, t); vec3 col = c.rgb;
+ vec2 px = gl_FragCoord.xy, t = px/uRes;
  float keep = 1.0 - texture2D(uProt, paintUV(px)).r;
- float e = 1.5, hx = hgt(px + vec2(e, 0.0)) - hgt(px - vec2(e, 0.0)), hy = hgt(px + vec2(0.0, e)) - hgt(px - vec2(0.0, e));
- vec3 Nn = normalize(vec3(-hx*3.2, -hy*3.2, 1.0));
+ vec2 P = paintUV(px)*IMG;
+ float PER = 7.0, off = snoise(P/420.0)*0.5 + 0.5;                     // neighbouring areas change phase at different moments
+ float fa = fract(uT/PER + off), fb = fract(uT/PER + off + 0.5), wa = 1.0 - abs(2.0*fa - 1.0), wb = 1.0 - wa;
+ vec2 v = vel(P, uT)*keep;
+ vec2 qa = px - toScreen(v*(fa - 0.5)*PER), qb = px - toScreen(v*(fb - 0.5)*PER);
+ vec3 ca = colAt(qa), cb = colAt(qb), m = wa*meanAt(qa) + wb*meanAt(qb);
+ vec3 col = m + (wa*ca + wb*cb - m)/sqrt(wa*wa + wb*wb);                // keep the paint's full contrast while phases blend
+ vec3 Nn = normalize(wa*nrm(qa) + wb*nrm(qb));
+ vec4 c = texture2D(uState, (wa > wb ? qa : qb)/uRes);
  // a studio lamp drifts slowly over the canvas: a soft pool of warm light, raking low across the paint
  float asp = uRes.x/uRes.y; vec2 uv = vec2(t.x*asp, t.y);
  vec2 lp = vec2((0.5 + 0.42*cos(uT*0.26) + 0.06*cos(uT*0.09))*asp, 0.55 + 0.3*sin(uT*0.21));
  vec2 d = lp - uv; float pool = exp(-dot(d, d)/0.11);
  vec3 L = normalize(vec3(d*1.4, 0.45)), Hv = normalize(L + vec3(0.0, 0.0, 1.0));
- float rake = dot(Nn, L) - dot(vec3(0.0, 0.0, 1.0), L);                        // relief seen in the raking light
+ float rake = dot(Nn, L) - dot(vec3(0.0, 0.0, 1.0), L);
  float spec = pow(max(dot(Nn, Hv), 0.0), 26.0);
  vec3 lamp = vec3(1.0, 0.965, 0.9);
  col *= mix(0.98, 0.8 + 0.36*pool, keep)*(1.0 + (0.32 + 0.4*pool)*rake*keep);
  col += lamp*spec*(0.025 + 0.1*pool)*keep;
- // freshly brushed paint is still wet: its ridges carry more gloss
- float fr = abs(c.a - texture2D(uBase, t).a) + abs(hgt(px + vec2(3.0, 0.0)) - hgt(px - vec2(3.0, 0.0)))*0.0;
- float wet = clamp(fr*10.0, 0.0, 1.0)*keep;
- // fresh, wet paint: its new ridges carry a soft sheen, so the brush lines read even in the dark navy
+ // fresh, wet paint: its new ridges carry a soft sheen
+ float wet = clamp(abs(c.a - texture2D(uBase, (wa > wb ? qa : qb)/uRes).a)*10.0, 0.0, 1.0)*keep;
  col += lamp*(pow(max(dot(Nn, Hv), 0.0), 14.0)*0.22 + max(dot(Nn, L) - L.z, 0.0)*0.38)*wet*(0.6 + 0.4*pool);
- gl_FragColor = vec4(col, 1.0);
+ gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
 const prog = (fs) => { const p = gl.createProgram(); gl.attachShader(p, sh(gl.VERTEX_SHADER, VS)); gl.attachShader(p, sh(gl.FRAGMENT_SHADER, fs)); gl.bindAttribLocation(p, 0, 'p'); gl.linkProgram(p); p.u = {}; return p; };
@@ -144,7 +163,7 @@ loads.forEach((F) => size(F, N, 1)); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 let TW = 0, got = 0, ready = false;
 const image = (t, src, fmt, onload) => { const im = new Image(); im.onload = () => { tex(0, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, im); params(); if (onload) onload(im); if (++got === 3) prepare(); }; im.src = src; };
 const big = Math.max(screen.width, screen.height)*(devicePixelRatio || 1) > 2200 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096;
-image(orig, big ? 'assets/hero-4k.jpg?v=6' : 'assets/hero-2k.jpg?v=6', gl.RGB, (im) => { TW = im.naturalWidth; });
+image(orig, big ? 'assets/hero-4k.jpg?v=8' : 'assets/hero-2k.jpg?v=8', gl.RGB, (im) => { TW = im.naturalWidth; });
 image(h0, 'assets/thickness.jpg?v=6', gl.LUMINANCE); image(prot, 'assets/protect.png?v=6', gl.LUMINANCE);
 
 function layout() {
