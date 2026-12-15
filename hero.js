@@ -148,7 +148,7 @@ image(orig, big ? 'assets/hero-4k.jpg?v=6' : 'assets/hero-2k.jpg?v=6', gl.RGB, (
 image(h0, 'assets/thickness.jpg?v=6', gl.LUMINANCE); image(prot, 'assets/protect.png?v=6', gl.LUMINANCE);
 
 function layout() {
-  vw = innerWidth; vh = innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
+  vw = cv.clientWidth || innerWidth; vh = cv.clientHeight || innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
   s = Math.max(vw/IMG.w, vh/IMG.h);
   ox = Math.min(0, Math.max(vw - IMG.w*s, vw/2 - FOCUS.x*s)); oy = Math.min(0, Math.max(vh - IMG.h*s, vh/2 - FOCUS.y*s));
   W = cv.width = Math.round(vw*dpr); H = cv.height = Math.round(vh*dpr);
@@ -174,9 +174,12 @@ function pass(p, box, set) {
 
 // ---------- the brush: it trails the cursor like a hand following through ----------
 let aim = null, pos = null, vel = [0, 0], dir = [1, 0], press = 0, cur = 0, fresh = true, dirty = null, lastStroke = -1e9, seed = Math.random()*100, still = 0;
+// pointer positions are taken relative to the painting's own panel
+const local = (e) => { const r = cv.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
 const aimAt = (x, y) => { if (!aim) fresh = true; aim = [x*dpr, (vh - y)*dpr]; if (!pos) { pos = aim.slice(); vel = [0, 0]; fresh = true; seed = Math.random()*100; } };
-addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) aimAt(e.clientX, e.clientY); }, { passive: true });
-addEventListener('pointerdown', (e) => { pos = null; aimAt(e.clientX, e.clientY); }, { passive: true });
+cv.addEventListener('pointermove', (e) => { if (e.pointerType === 'mouse' || e.buttons) aimAt(...local(e)); }, { passive: true });
+cv.addEventListener('pointerdown', (e) => { pos = null; aimAt(...local(e)); }, { passive: true });
+cv.addEventListener('pointerleave', () => { aim = null; });
 document.documentElement.addEventListener('pointerleave', () => { aim = null; });
 function brush(now, dt) {
   if (!ready || reduce || !pos) return;
@@ -231,9 +234,11 @@ const frame = (now) => {
   brush(now, dt);
   if (ready) { use(P.show); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); tex(1, state.t); tex(2, prot); tex(3, base.t);
     gl.uniform1i(U(P.show, 'uState'), 1); gl.uniform1i(U(P.show, 'uProt'), 2); gl.uniform1i(U(P.show, 'uBase'), 3); gl.uniform1f(U(P.show, 'uT'), t); draw(); }
-  if (!reduce || fixedT !== null) requestAnimationFrame(frame);
+  if ((!reduce || fixedT !== null) && visible) requestAnimationFrame(frame); else running = false;
 };
-addEventListener('resize', layout);
+let visible = true, running = true;
+new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !running) { running = true; prevNow = performance.now(); requestAnimationFrame(frame); } }).observe(cv);
+new ResizeObserver(() => layout()).observe(cv);
 layout(); requestAnimationFrame(frame);
 window.__hero = { freeze: (t) => { fixedT = t; }, brush: aimAt, lift: () => { aim = null; pos = null; } };   // for checking frames
 })();
