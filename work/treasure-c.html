@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treasure Jewellery — Oso Blanco Studio</title>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=2"><link rel="stylesheet" href="case.css?v=1">
+<link rel="stylesheet" href="../site.css?v=3"><link rel="stylesheet" href="case.css?v=2">
 <style>
  /* a gallery wall of three portrait pieces; the one you choose opens up, the others fold to slim panels */
  .wall { display: flex; gap: var(--gap); height: calc(100svh - 170px); min-height: 520px; padding: 0 var(--margin); }
@@ -23,7 +23,7 @@
  .process h3 { margin: var(--s2) 0 var(--s2); font-weight: 400; font-size: var(--t-h3); letter-spacing: var(--track-h); }
  @media (max-width: 900px) { .wall { flex-direction: column; height: auto; } .panel { flex: none; height: 22svh; } .panel.open { height: 70svh; } .panel .vert { writing-mode: horizontal-tb; transform: translateX(-50%); bottom: auto; top: 40%; } .top { grid-template-columns: 1fr; } .process { grid-template-columns: 1fr 1fr; } }
 </style></head><body>
-<div class="bar meta"><a href="../index.html#works">← Works</a><span>Oso Blanco Studio®</span><a class="r" href="#">Next project →</a></div>
+<div class="bar meta"><a href="../index.html#works">← Works</a><a class="home" href="../index.html" aria-label="Oso Blanco Studio — home"><img src="../assets/logo.png" alt="Oso Blanco Studio"></a><a class="r" href="#">Next project →</a></div>
 <div class="top"><h1 class="title" style="font-size:clamp(48px,5vw,88px)">Treasure Jewellery</h1>
  <dl class="facts meta"><div><dt>Client</dt><dd>Treasure Jewellery</dd></div><div><dt>Services</dt><dd>Art direction, AI still life, AI film</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Deliverables</dt><dd>Still life, motion film</dd></div></dl></div>
 <section class="wall" role="tablist" aria-label="Pieces">
@@ -49,4 +49,5 @@ const open = (p) => panels.forEach((x) => { const on = x === p; x.classList.togg
 panels.forEach((p) => { p.addEventListener('click', () => open(p)); p.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); open(p); } }); });
 window.__open = (i) => open(panels[i]);
 </script>
+<script src="case.js?v=1"></script>
 </body></html>

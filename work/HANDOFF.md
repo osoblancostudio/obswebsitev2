@@ -12,7 +12,7 @@ Every concept needs the client's copy: the brief, the idea and the credits. Curr
 
 ## Layout
 - **Grid:** 12 columns. Page edge `--margin` (40px; 20px under 900px). Media gutters `--gap` (4px).
-- **Sticky top bar** (all concepts): `← Works` | studio name | `Next project →`, meta size, white at 86% with a blur.
+- **Sticky top bar** (all concepts): `← Works` | logo (30px high, black, links to the home page) | `Next project →`, meta size, white at 86% with a blur.
 - **Facts block:** a `<dl>` in 4 columns (Client, Services, Year, Deliverables). Deliverables name the kinds of work, never quantities. 2 columns on phones.
 - **Media:** stills and film are 9:16 originals.
   - A: triptych 9:16, still-and-film pair 9:16 (max 92svh), crop pair 4:5. Never scale the 720px film beyond its own width on a 1x screen.
@@ -86,4 +86,4 @@ The B scrub and the looping films should also stop for reduced-motion users. Tha
 - **Text alternatives:** every still has alt text. Films have `aria-label`s that describe the action ("a ruby and diamond ring unfolds into a bangle").
 - **C:** the panels form a `tablist` with `role="tab"`, `tabindex="0"`, Enter or Space to open, and `aria-selected` on the open one. Add `aria-controls` once real captions are written.
 - **Films are muted** and have no sound, so no captions are needed. If a version with sound is added, it needs a visible play/pause control.
-- **Contrast:** white captions on media sit over a soft dark gradient (C). Fact labels in `--ink-3` are decorative; the values carry the meaning.
+- **Contrast:** captions on media read the picture underneath them (`case.js`) and turn black on light areas, e.g. "Still 02" on the white sapphire shot. C also has a soft gradient behind its labels. Fact labels in `--ink-3` are decorative; the values carry the meaning.

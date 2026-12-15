@@ -1,7 +1,7 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Treasure Jewellery — Oso Blanco Studio</title>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../site.css?v=2"><link rel="stylesheet" href="case.css?v=1">
+<link rel="stylesheet" href="../site.css?v=3"><link rel="stylesheet" href="case.css?v=2">
 <style>
  /* the film is scrubbed by scrolling: the ring unfolds into the bangle as you read */
  .scrub { display: grid; grid-template-columns: 1fr 1fr; }
@@ -19,7 +19,7 @@
  .stills .cap { display: flex; justify-content: space-between; padding: var(--s2) 0 var(--s6); }
  @media (max-width: 900px) { .scrub { grid-template-columns: 1fr; } .scrub .film { height: 70svh; } .story { padding: 0 var(--margin); } .chap { min-height: 70svh; } .stills { grid-template-columns: 1fr; } }
 </style></head><body>
-<div class="bar meta"><a href="../index.html#works">← Works</a><span>Oso Blanco Studio®</span><a class="r" href="#">Next project →</a></div>
+<div class="bar meta"><a href="../index.html#works">← Works</a><a class="home" href="../index.html" aria-label="Oso Blanco Studio — home"><img src="../assets/logo.png" alt="Oso Blanco Studio"></a><a class="r" href="#">Next project →</a></div>
 <section class="scrub">
  <div class="film"><video id="film" src="treasure/ring-to-bangle-scrub.mp4" poster="treasure/poster-ring.jpg" muted playsinline preload="auto" aria-label="Film: a ruby and diamond ring unfolds into a bangle as you scroll"></video>
   <div class="hud meta"><span id="state">Ring</span><span id="tc">00:00 / 00:10</span></div><div class="track"><i id="bar"></i></div></div>
@@ -51,4 +51,5 @@
  window.__scrubTo = (p) => { shown = target = p; if (v.duration) v.currentTime = p*(v.duration - 0.05); };
 })();
 </script>
+<script src="case.js?v=1"></script>
 </body></html>

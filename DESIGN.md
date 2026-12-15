@@ -34,6 +34,8 @@ North European editorial: a pure white page, one grotesk (Geist) in few sizes, s
 | **Work row (list view)** | No., title, service, client, year between hairlines; an image preview follows the cursor. | Hover: other rows fade. |
 
 ## Rules
+- Text over a picture must contrast with the part of the picture it sits on. Captions on media use `case.js`, which samples the picture under each caption and switches it to ink on light areas (white is the default for dark ones). Never place fixed white text on media without this check or a scrim.
+- The logo sits top centre on every inner page and always links home.
 - One typeface, three weights at most; hierarchy comes from size and grey, never colour.
 - Meta text is always 12px and sits in grid columns.
 - No shadows and no rounded corners except the pill nav.

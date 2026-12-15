@@ -114,12 +114,18 @@ section.block { padding: var(--s9) var(--margin) var(--s8); }
 .peek { position: fixed; z-index: 15; width: 240px; aspect-ratio: 4 / 5; pointer-events: none; opacity: 0; transform: translate(24px, -50%) scale(0.96); transition: opacity var(--fast), transform var(--fast) var(--ease); }
 .peek.on { opacity: 1; transform: translate(24px, -50%) scale(1); }
 
+/* services: the brand film pinned beside the three service rows */
+.svc-wrap { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s7); align-items: start; }
+.mood { position: sticky; top: 88px; margin: 0; }
+.mood .media { aspect-ratio: 2 / 3; max-height: calc(100svh - 140px); overflow: hidden; background: var(--paper-2); }
+.mood video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mood figcaption { display: flex; justify-content: space-between; padding-top: var(--s2); }
 /* services */
 .svc { list-style: none; margin: 0; padding: 0; }
-.svc li { display: grid; grid-template-columns: 56px 1fr 1fr; gap: var(--s5); padding: var(--s5) 0; border-top: 1px solid var(--line); }
+.svc li { display: grid; grid-template-columns: 40px 1fr; gap: var(--s5); padding: var(--s5) 0; border-top: 1px solid var(--line); }
 .svc li:last-child { border-bottom: 1px solid var(--line); }
 .svc h3 { margin: 0; font-weight: 400; font-size: var(--t-h2); letter-spacing: var(--track-h); line-height: 1.1; }
-.svc p { margin: 0; max-width: 46ch; }
+.svc p { margin: 0; max-width: 46ch; grid-column: 2; }
 
 /* about + contact */
 .statement { font-size: var(--t-h2); letter-spacing: var(--track-h); line-height: 1.2; max-width: 26ch; margin: 0; }
@@ -142,7 +148,8 @@ section.block { padding: var(--s9) var(--margin) var(--s8); }
   .card .cap { flex-direction: column; gap: 0; padding-bottom: var(--s4); }
   .filters .lab { grid-column: span 4; } .filters .opts { grid-column: span 8; }
   .row { grid-template-columns: 1fr auto; } .row .n, .row .s { display: none; }
-  .svc li { grid-template-columns: 1fr; gap: var(--s2); } .svc li .n { display: none; }
+  .svc li { grid-template-columns: 1fr; gap: var(--s2); } .svc li .n { display: none; } .svc p { grid-column: 1; }
+  .svc-wrap { grid-template-columns: 1fr; } .mood { position: static; } .mood .media { max-height: none; }
   .cols { grid-template-columns: 1fr 1fr; }
   .head { flex-direction: column; gap: var(--s4); }
   .pill .brand { display: none; } .pill { padding-left: 5px; }
