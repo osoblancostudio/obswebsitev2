@@ -9,17 +9,21 @@
  .tri .media { aspect-ratio: 9 / 16; }
  .text2 { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s5); padding: var(--s9) var(--margin); }
  .text2 .lab { grid-column: 1 / span 3; } .text2 .body { grid-column: 7 / span 5; } .text2 .body p { margin: 0 0 var(--s4); }
- .wide { padding: 0 var(--margin); } .wide .media { aspect-ratio: 16 / 8; }
+ /* still and film side by side at their own size, so nothing is enlarged */
+ .duo { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); width: min(calc(100% - 2*var(--margin)), calc(2*50svh + var(--gap))); margin: 0 auto; }
+ .duo .media { aspect-ratio: 9 / 16; }
+ .duo .cap { display: flex; flex-direction: column; padding: var(--s2) 0 0; }
+ .duo { padding-bottom: var(--s8); }
  .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: var(--gap) var(--margin) 0; } .pair .media { aspect-ratio: 4 / 5; }
  .credits { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); padding: var(--s9) var(--margin); }
- @media (max-width: 900px) { .intro, .tri, .pair { grid-template-columns: 1fr; } .text2 .lab, .text2 .body { grid-column: 1 / -1; } .credits { grid-template-columns: 1fr 1fr; } }
+ @media (max-width: 900px) { .intro, .tri, .pair, .duo { grid-template-columns: 1fr; } .text2 .lab, .text2 .body { grid-column: 1 / -1; } .credits { grid-template-columns: 1fr 1fr; } }
 </style></head><body>
 <div class="bar meta"><a href="../index.html#works">← Works</a><span>Oso Blanco Studio®</span><a class="r" href="#">Next project →</a></div>
 <header class="intro">
  <div><span class="meta dim">Case study 01</span><h1 class="title">Treasure<br>Jewellery</h1></div>
  <div class="r">
   <p class="lede">A holiday story for fine jewellery: velvet, ribbon and stone, imagined and filmed without a studio day.</p>
-  <dl class="facts meta"><div><dt>Client</dt><dd>Treasure Jewellery</dd></div><div><dt>Services</dt><dd>Art direction<br>AI still life<br>AI film</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Deliverables</dt><dd>2 stills<br>1 film, 10s, 9:16</dd></div></dl>
+  <dl class="facts meta"><div><dt>Client</dt><dd>Treasure Jewellery</dd></div><div><dt>Services</dt><dd>Art direction<br>AI still life<br>AI film</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Deliverables</dt><dd>Still life<br>Motion film</dd></div></dl>
  </div>
 </header>
 <section class="tri">
@@ -31,7 +35,10 @@
  <span class="lab meta">The idea</span>
  <div class="body"><p class="lede">Every piece is a gift waiting to be opened.</p><p class="muted">Draft copy: describe the brief, the mood (deep velvet, burgundy ribbon, one hard light), and how each piece was staged as a present. Then explain the film: one ring that opens into a bangle, the collection's two-in-one idea in ten seconds.</p></div>
 </section>
-<section class="wide"><div class="media"><video src="treasure/ring-to-bangle.mp4" poster="treasure/poster-bangle.jpg" autoplay muted loop playsinline style="object-position:50% 62%"></video><span class="tag meta">Detail — rubies and diamonds in motion</span></div></section>
+<section class="duo">
+ <div><div class="media"><img src="treasure/ruby.jpg" alt="Ruby and diamond ring resting on red satin"></div><div class="cap meta"><span>The still</span><span class="muted">Ruby ring on red satin</span></div></div>
+ <div><div class="media"><video src="treasure/ring-to-bangle.mp4" poster="treasure/poster-ring.jpg" autoplay muted loop playsinline aria-label="The same ring unfolds into a bangle"></video></div><div class="cap meta"><span>The film</span><span class="muted">The same ring, unfolding into a bangle</span></div></div>
+</section>
 <section class="pair"><div class="media"><img src="treasure/necklace.jpg" alt="" style="object-position:50% 62%"></div><div class="media"><img src="treasure/sapphire.jpg" alt="" style="object-position:50% 40%"></div></section>
 <section class="credits meta"><span class="dim">Credits</span><span>Art direction<br><span class="muted">Oso Blanco Studio</span></span><span>Image & film<br><span class="muted">Oso Blanco Studio, AI</span></span><span>Client<br><span class="muted">Treasure Jewellery</span></span></section>
 <a class="next" href="#"><span class="meta muted">Next project</span><span class="big">Moon Dune →</span></a>

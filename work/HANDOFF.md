@@ -1,21 +1,21 @@
 # Handoff spec: Case study — Treasure Jewellery
 
 ## Overview
-The first project page on the Oso Blanco v2 site. Visitors arrive from **Selected Works** on the home page. The page has to show two AI stills (necklace set, sapphire ring) and one AI film (ring unfolding into a bangle, 10 s, 9:16), and tell the story behind them.
+The first project page on the Oso Blanco v2 site. Visitors arrive from **Selected Works** on the home page. The page has to show three AI stills (ruby ring, necklace set, sapphire ring) and one AI film (ring unfolding into a bangle, 9:16), and tell the story behind them.
 
 Three layout concepts share one template:
-- **A. Editorial** (`treasure-a.html`): a long scroll. Title and facts, then a triptych, the idea, a wide film detail, a pair of stills, credits, and the next project.
+- **A. Editorial** (`treasure-a.html`): a long scroll. Title and facts, then a triptych, the idea, the ruby still beside the film it became (both at native size, never enlarged), a pair of stills, credits, and the next project.
 - **B. Unfold** (`treasure-b.html`): a 50/50 split. The film is pinned on the left and scrubbed by scrolling, so the ring becomes the bangle as the reader moves through three chapters. The stills follow.
-- **C. Gallery wall** (`treasure-c.html`): three full-height portrait panels. The chosen one opens up, the others fold into slim labelled strips. A four-step process row follows.
+- **C. Gallery wall** (`treasure-c.html`): four full-height portrait panels. The chosen one opens up, the others fold into slim labelled strips. A four-step process row follows.
 
 Every concept needs the client's copy: the brief, the idea and the credits. Current text marked "Draft" is a placeholder.
 
 ## Layout
 - **Grid:** 12 columns. Page edge `--margin` (40px; 20px under 900px). Media gutters `--gap` (4px).
 - **Sticky top bar** (all concepts): `← Works` | studio name | `Next project →`, meta size, white at 86% with a blur.
-- **Facts block:** a `<dl>` in 4 columns (Client, Services, Year, Deliverables or Pieces). 2 columns on phones.
+- **Facts block:** a `<dl>` in 4 columns (Client, Services, Year, Deliverables). Deliverables name the kinds of work, never quantities. 2 columns on phones.
 - **Media:** stills and film are 9:16 originals.
-  - A: triptych 9:16, wide crop 16:8, pair 4:5.
+  - A: triptych 9:16, still-and-film pair 9:16 (max 92svh), crop pair 4:5. Never scale the 720px film beyond its own width on a 1x screen.
   - B: film panel 100svh, `object-fit: cover`.
   - C: panels at `calc(100svh − 170px)`, minimum 520px.
 
@@ -53,7 +53,7 @@ Every concept needs the client's copy: the brief, the idea and the credits. Curr
 | Scrub HUD (B) | Scroll | State label Ring, Unfolding or Bangle (thresholds 0.33 and 0.75), timecode, a 1px progress line |
 | Chapter (B) | In view | The chapter crossing mid-screen goes to opacity 1; the others stay at 0.25 (`--slow`) |
 | Panel (C) | Hover (folded) | Pointer cursor |
-| Panel (C) | Click, Enter or Space | Opens: flex-grow 1 → 3.2 over 0.9 s. Folded panels desaturate and zoom 4%. The info line fades in after 0.3 s |
+| Panel (C) | Click, Enter or Space | Opens: flex-grow 1 → 3.6 over 0.9 s. Folded panels desaturate and zoom 4%. The info line fades in after 0.3 s |
 | Links | Hover | Colour to `--ink-2` |
 
 ## Responsive behaviour
@@ -72,7 +72,7 @@ Every concept needs the client's copy: the brief, the idea and the credits. Curr
 ## Animation and motion
 | Element | Trigger | Animation | Duration | Easing |
 |---|---|---|---|---|
-| Panel (C) | Select | flex-grow 1 → 3.2 | 900 ms | `--ease` |
+| Panel (C) | Select | flex-grow 1 → 3.6 | 900 ms | `--ease` |
 | Panel media (C) | Fold | saturate 0.6, brightness 0.8, scale 1.04 | 900 / 1200 ms | `--ease` |
 | Panel info (C) | Open | fade and rise 8px | 500 ms, 300 ms delay | default |
 | Chapter (B) | Mid-screen | opacity 0.25 → 1 | 600 ms | `--ease` |
