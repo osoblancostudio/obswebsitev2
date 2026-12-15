@@ -3,18 +3,18 @@
 // Placeholder projects until real work is added: swap in { img: 'assets/work/....jpg' } for each.
 const TONES = { navy: ['#1b2740', '#2b3a57', 1], cream: ['#f2f2f2', '#e4e4e4', 0], stone: ['#cfd0d1', '#babcbe', 0], sage: ['#a8b0b6', '#939ca3', 0], clay: ['#7d8794', '#6a7480', 1], ink: ['#24262a', '#33363b', 1] };
 const WORKS = [
-  ['Moon Dune', 'campaign', 'Campaign Worlds', 'navy'], ['Still Water', 'content', 'Content Production', 'cream'],
+  ['Treasure Jewellery', 'content', 'Content Production', 'navy', 'work/treasure/necklace.jpg', 'work/treasure-a.html'], ['Still Water', 'content', 'Content Production', 'cream'],
   ['Studio Index', 'digital', 'Digital Solutions', 'stone'], ['Sun Shaft', 'campaign', 'Campaign Worlds', 'clay'],
   ['Arcade', 'content', 'Content Production', 'sage'], ['Concierge Bot', 'ai', 'AI Tools', 'ink'],
   ['Silk', 'content', 'Content Production', 'cream'], ['Eclipse Sea', 'campaign', 'Campaign Worlds', 'navy'],
   ['Flow Ops', 'digital', 'Digital Solutions', 'stone'], ['Sound Field', 'content', 'Content Production', 'clay'],
-  ['Brief Engine', 'ai', 'AI Tools', 'sage'], ['Gallery Light', 'campaign', 'Campaign Worlds', 'ink'] ];
+  ['Brief Engine', 'ai', 'AI Tools', 'sage'], ];
 const fill = (tone) => { const [a, b] = TONES[tone]; return `radial-gradient(120% 90% at 30% 25%, ${a}, ${b})`; };
 const grid = document.getElementById('grid'), rows = document.getElementById('rows'), peek = document.getElementById('peek');
-WORKS.forEach(([name, key, label, tone], i) => {
+WORKS.forEach(([name, key, label, tone, img, href], i) => {
   const n = String(i + 1).padStart(2, '0');
-  grid.insertAdjacentHTML('beforeend', `<a class="card${TONES[tone][2] ? ' dark' : ''}" href="#" data-k="${key}"><div class="img"><i style="background:${fill(tone)}"></i><span class="ph meta">Image ${n}</span></div><div class="cap meta"><span>${name}</span><span class="muted">${label}</span></div></a>`);
-  rows.insertAdjacentHTML('beforeend', `<a class="row" href="#" data-k="${key}" data-tone="${tone}"><span class="n meta dim">${n}</span><span class="t">${name}</span><span class="s meta muted">${label}</span><span class="meta muted">Oso Blanco Studio</span><span class="y meta muted">2026</span></a>`);
+  grid.insertAdjacentHTML('beforeend', `<a class="card${TONES[tone][2] ? ' dark' : ''}" href="${href || '#'}" data-k="${key}"><div class="img"><i style="background:${img ? `center/cover url(${img})` : fill(tone)}"></i>${img ? '' : `<span class="ph meta">Image ${n}</span>`}</div><div class="cap meta"><span>${name}</span><span class="muted">${label}</span></div></a>`);
+  rows.insertAdjacentHTML('beforeend', `<a class="row" href="${href || '#'}" data-k="${key}" data-tone="${tone}"><span class="n meta dim">${n}</span><span class="t">${name}</span><span class="s meta muted">${label}</span><span class="meta muted">${img ? 'Treasure Jewellery' : 'Oso Blanco Studio'}</span><span class="y meta muted">2026</span></a>`);
 });
 // view toggle
 const view = document.getElementById('workview');

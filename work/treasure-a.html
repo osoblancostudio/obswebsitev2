@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treasure Jewellery — Oso Blanco Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=2"><link rel="stylesheet" href="case.css?v=1">
+<style>
+ .intro { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s5); padding: var(--s8) var(--margin) var(--s7); align-items: end; }
+ .intro .r { display: grid; gap: var(--s6); }
+ .tri { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: var(--gap); padding: 0 var(--margin); }
+ .tri .media { aspect-ratio: 9 / 16; }
+ .text2 { display: grid; grid-template-columns: repeat(12, 1fr); gap: var(--s5); padding: var(--s9) var(--margin); }
+ .text2 .lab { grid-column: 1 / span 3; } .text2 .body { grid-column: 7 / span 5; } .text2 .body p { margin: 0 0 var(--s4); }
+ .wide { padding: 0 var(--margin); } .wide .media { aspect-ratio: 16 / 8; }
+ .pair { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: var(--gap) var(--margin) 0; } .pair .media { aspect-ratio: 4 / 5; }
+ .credits { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); padding: var(--s9) var(--margin); }
+ @media (max-width: 900px) { .intro, .tri, .pair { grid-template-columns: 1fr; } .text2 .lab, .text2 .body { grid-column: 1 / -1; } .credits { grid-template-columns: 1fr 1fr; } }
+</style></head><body>
+<div class="bar meta"><a href="../index.html#works">← Works</a><span>Oso Blanco Studio®</span><a class="r" href="#">Next project →</a></div>
+<header class="intro">
+ <div><span class="meta dim">Case study 01</span><h1 class="title">Treasure<br>Jewellery</h1></div>
+ <div class="r">
+  <p class="lede">A holiday story for fine jewellery: velvet, ribbon and stone, imagined and filmed without a studio day.</p>
+  <dl class="facts meta"><div><dt>Client</dt><dd>Treasure Jewellery</dd></div><div><dt>Services</dt><dd>Art direction<br>AI still life<br>AI film</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Deliverables</dt><dd>2 stills<br>1 film, 10s, 9:16</dd></div></dl>
+ </div>
+</header>
+<section class="tri">
+ <div class="media"><img src="treasure/necklace.jpg" alt="Diamond and yellow diamond flower necklace on green velvet gift boxes tied with burgundy ribbon"><span class="tag meta">Still 01 — Necklace set</span></div>
+ <div class="media"><video src="treasure/ring-to-bangle.mp4" poster="treasure/poster-ring.jpg" autoplay muted loop playsinline aria-label="Film: a ruby and diamond ring unfolds into a bangle on red satin"></video><span class="tag meta">Film — Ring to bangle</span></div>
+ <div class="media"><img src="treasure/sapphire.jpg" alt="Sapphire and diamond ring tied into a red velvet bow on white"><span class="tag meta">Still 02 — Sapphire ring</span></div>
+</section>
+<section class="text2">
+ <span class="lab meta">The idea</span>
+ <div class="body"><p class="lede">Every piece is a gift waiting to be opened.</p><p class="muted">Draft copy: describe the brief, the mood (deep velvet, burgundy ribbon, one hard light), and how each piece was staged as a present. Then explain the film: one ring that opens into a bangle, the collection's two-in-one idea in ten seconds.</p></div>
+</section>
+<section class="wide"><div class="media"><video src="treasure/ring-to-bangle.mp4" poster="treasure/poster-bangle.jpg" autoplay muted loop playsinline style="object-position:50% 62%"></video><span class="tag meta">Detail — rubies and diamonds in motion</span></div></section>
+<section class="pair"><div class="media"><img src="treasure/necklace.jpg" alt="" style="object-position:50% 62%"></div><div class="media"><img src="treasure/sapphire.jpg" alt="" style="object-position:50% 40%"></div></section>
+<section class="credits meta"><span class="dim">Credits</span><span>Art direction<br><span class="muted">Oso Blanco Studio</span></span><span>Image & film<br><span class="muted">Oso Blanco Studio, AI</span></span><span>Client<br><span class="muted">Treasure Jewellery</span></span></section>
+<a class="next" href="#"><span class="meta muted">Next project</span><span class="big">Moon Dune →</span></a>
+</body></html>

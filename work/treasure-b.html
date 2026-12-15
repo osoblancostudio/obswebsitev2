@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Treasure Jewellery — Oso Blanco Studio</title>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../site.css?v=2"><link rel="stylesheet" href="case.css?v=1">
+<style>
+ /* the film is scrubbed by scrolling: the ring unfolds into the bangle as you read */
+ .scrub { display: grid; grid-template-columns: 1fr 1fr; }
+ .scrub .film { position: sticky; top: 0; height: 100svh; background: #3a0b14; }
+ .scrub .film video { width: 100%; height: 100%; object-fit: cover; display: block; }
+ .scrub .film .hud { position: absolute; left: var(--margin); right: var(--margin); bottom: var(--s6); display: flex; justify-content: space-between; color: rgba(255,255,255,0.85); }
+ .scrub .film .track { position: absolute; left: var(--margin); right: var(--margin); bottom: var(--s5); height: 1px; background: rgba(255,255,255,0.25); }
+ .scrub .film .track i { position: absolute; inset: 0 auto 0 0; width: 0; background: #fff; }
+ .story { padding: 0 var(--margin) 0 var(--s7); }
+ .chap { min-height: 100svh; display: flex; flex-direction: column; justify-content: center; gap: var(--s5); border-bottom: 1px solid var(--line); opacity: 0.25; transition: opacity var(--slow) var(--ease); }
+ .chap.on { opacity: 1; }
+ .chap:first-child { justify-content: space-between; padding: var(--s7) 0 var(--s7); }
+ .chap h2 { margin: 0; font-weight: 400; font-size: var(--t-h2); letter-spacing: var(--track-h); line-height: 1.1; }
+ .stills { display: grid; grid-template-columns: 1fr 1fr; gap: var(--gap); padding: var(--gap) var(--margin) 0; } .stills .media { aspect-ratio: 9 / 16; }
+ .stills .cap { display: flex; justify-content: space-between; padding: var(--s2) 0 var(--s6); }
+ @media (max-width: 900px) { .scrub { grid-template-columns: 1fr; } .scrub .film { height: 70svh; } .story { padding: 0 var(--margin); } .chap { min-height: 70svh; } .stills { grid-template-columns: 1fr; } }
+</style></head><body>
+<div class="bar meta"><a href="../index.html#works">← Works</a><span>Oso Blanco Studio®</span><a class="r" href="#">Next project →</a></div>
+<section class="scrub">
+ <div class="film"><video id="film" src="treasure/ring-to-bangle-scrub.mp4" poster="treasure/poster-ring.jpg" muted playsinline preload="auto" aria-label="Film: a ruby and diamond ring unfolds into a bangle as you scroll"></video>
+  <div class="hud meta"><span id="state">Ring</span><span id="tc">00:00 / 00:10</span></div><div class="track"><i id="bar"></i></div></div>
+ <div class="story">
+  <div class="chap on"><div><span class="meta dim">Case study 01</span><h1 class="title">Treasure<br>Jewellery</h1></div>
+   <dl class="facts meta"><div><dt>Client</dt><dd>Treasure Jewellery</dd></div><div><dt>Services</dt><dd>Art direction<br>AI still life<br>AI film</dd></div><div><dt>Year</dt><dd>2026</dd></div><div><dt>Scroll</dt><dd>to unfold the ring ↓</dd></div></dl></div>
+  <div class="chap"><span class="meta dim">01 — The ring</span><h2>One piece, worn on the finger.</h2><p class="muted" style="max-width:40ch">Draft copy: rubies and diamonds, set in rows, resting on red satin under a single hard light.</p></div>
+  <div class="chap"><span class="meta dim">02 — The unfolding</span><h2>The rows open, link by link.</h2><p class="muted" style="max-width:40ch">Draft copy: the idea the client wanted to show, one design that changes how it is worn, told in one continuous move.</p></div>
+  <div class="chap"><span class="meta dim">03 — The bangle</span><h2>The same piece, now on the wrist.</h2><p class="muted" style="max-width:40ch">Draft copy: the film ends where the bangle rests open on the satin, ready for the cut to the stills.</p></div>
+ </div>
+</section>
+<section class="stills">
+ <div><div class="media"><img src="treasure/necklace.jpg" alt="Flower necklace on green velvet gift boxes"></div><div class="cap meta"><span>Necklace set</span><span class="muted">Still 01</span></div></div>
+ <div><div class="media"><img src="treasure/sapphire.jpg" alt="Sapphire ring tied into a red velvet bow"></div><div class="cap meta"><span>Sapphire ring</span><span class="muted">Still 02</span></div></div>
+</section>
+<a class="next" href="#"><span class="meta muted">Next project</span><span class="big">Moon Dune →</span></a>
+<script>
+(() => {
+ const v = document.getElementById('film'), story = document.querySelector('.story'), chaps = [...document.querySelectorAll('.chap')], bar = document.getElementById('bar'), tc = document.getElementById('tc'), st = document.getElementById('state');
+ let target = 0, shown = 0;
+ const progress = () => { const r = story.getBoundingClientRect(), span = r.height - innerHeight; return Math.min(1, Math.max(0, -r.top/span)); };
+ const tick = () => { target = progress(); shown += (target - shown)*0.12;              // eased, so the film glides rather than jumps
+  if (v.duration) { const t = shown*(v.duration - 0.05); if (!v.seeking && Math.abs(v.currentTime - t) > 0.03) v.currentTime = t; /* wait for each frame to land before asking for the next */ tc.textContent = '00:' + String(Math.floor(t)).padStart(2, '0') + ' / 00:10'; }
+  bar.style.width = (shown*100).toFixed(2) + '%'; st.textContent = shown < 0.33 ? 'Ring' : shown < 0.75 ? 'Unfolding' : 'Bangle';
+  const mid = innerHeight/2; chaps.forEach((c) => { const b = c.getBoundingClientRect(); c.classList.toggle('on', b.top < mid && b.bottom > mid); });
+  requestAnimationFrame(tick); };
+ requestAnimationFrame(tick);
+ window.__scrubTo = (p) => { shown = target = p; if (v.duration) v.currentTime = p*(v.duration - 0.05); };
+})();
+</script>
+</body></html>
