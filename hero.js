@@ -164,8 +164,8 @@ const target = () => ({ t: gl.createTexture(), f: gl.createFramebuffer() });
 const size = (F, w, h) => { tex(7, F.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); params(); gl.bindFramebuffer(gl.FRAMEBUFFER, F.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, F.t, 0); };
 const orig = gl.createTexture(), h0 = gl.createTexture(), prot = gl.createTexture(), bearT = gl.createTexture(), base = target(), state = target(), scratch = target(), loads = [target(), target()];
 loads.forEach((F) => size(F, N, 1)); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-let TW = 0, got = 0, ready = false;
-const image = (t, src, fmt, onload) => { const im = new Image(); im.onload = () => { tex(0, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, im); params(); if (onload) onload(im); if (++got === 4) prepare(); }; im.src = src; };
+let TW = 0, got = 0, ready = false; const NEED = 4;   // painting, thickness, protection and bear mask
+const image = (t, src, fmt, onload) => { const im = new Image(); im.onload = () => { tex(0, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, im); params(); if (onload) onload(im); if (++got === NEED) prepare(); }; im.src = src; };
 const big = Math.max(screen.width, screen.height)*(devicePixelRatio || 1) > 2200 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096;
 image(orig, big ? 'assets/hero-4k.jpg?v=8' : 'assets/hero-2k.jpg?v=8', gl.RGB, (im) => { TW = im.naturalWidth; });
 image(h0, 'assets/thickness.jpg?v=6', gl.LUMINANCE); image(bearT, 'assets/bear.png?v=1', gl.RGB); image(prot, 'assets/protect.png?v=6', gl.LUMINANCE);
@@ -174,13 +174,15 @@ function layout() {
   vw = cv.clientWidth || innerWidth; vh = cv.clientHeight || innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
   s = Math.max(vw/IMG.w, vh/IMG.h);
   ox = Math.min(0, Math.max(vw - IMG.w*s, vw/2 - FOCUS.x*s)); oy = Math.min(0, Math.max(vh - IMG.h*s, vh/2 - FOCUS.y*s));
-  W = cv.width = Math.round(vw*dpr); H = cv.height = Math.round(vh*dpr);
+  const w2 = Math.round(vw*dpr), h2 = Math.round(vh*dpr); if (w2 === W && h2 === H && ready) return;   // same size: keep the paint as it is
+  W = cv.width = w2; H = cv.height = h2;
   // screen pixel (y up) -> painting texture position
   map = [1/(dpr*s*IMG.w), -ox/(s*IMG.w), -1/(dpr*s*IMG.h), (vh - oy)/(s*IMG.h)];
   [base, state, scratch].forEach((F) => size(F, W, H)); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
-  if (got === 3) prepare();
+  if (got === NEED) prepare(); else ready = false;   // resizing clears the buffers, so the paint is laid again
 }
 function prepare() {
+  if (!W || !H) return;
   use(P.base); gl.bindFramebuffer(gl.FRAMEBUFFER, base.f); gl.viewport(0, 0, W, H); tex(0, orig); tex(1, h0);
   gl.uniform1i(U(P.base, 'uOrig'), 0); gl.uniform1i(U(P.base, 'uH0'), 1); gl.uniform1f(U(P.base, 'uTaps'), Math.min(4, Math.max(1, Math.ceil(TW/(IMG.w*s*dpr))))); draw();
   use(P.copy); gl.bindFramebuffer(gl.FRAMEBUFFER, state.f); tex(0, base.t); gl.uniform1i(U(P.copy, 'uSrc'), 0); draw();
@@ -262,6 +264,9 @@ const frame = (now) => {
 let visible = true, running = true;
 new IntersectionObserver(([en]) => { visible = en.isIntersecting; if (visible && !running) { running = true; prevNow = performance.now(); requestAnimationFrame(frame); } }).observe(cv);
 new ResizeObserver(() => layout()).observe(cv);
+addEventListener('pageshow', (e) => { if (e.persisted && got === NEED) { prepare(); if (!running) { running = true; prevNow = performance.now(); requestAnimationFrame(frame); } } });
+cv.addEventListener('webglcontextlost', (e) => e.preventDefault());
+cv.addEventListener('webglcontextrestored', () => location.reload());
 layout(); requestAnimationFrame(frame);
 window.__hero = { freeze: (t) => { fixedT = t; }, brush: aimAt, lift: () => { aim = null; pos = null; } };   // for checking frames
 })();
