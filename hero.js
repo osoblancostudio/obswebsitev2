@@ -100,7 +100,7 @@ void main(){ vec2 t = gl_FragCoord.xy/uRes; vec4 c = texture2D(uState, t), o = t
  gl_FragColor = c + sign(d)*max(abs(d)*uRate, min(abs(d), vec4(1.0/255.0))); }`;
 // what you see: the paint under a slowly moving gallery light
 const SHOW = `precision highp float;` + LIB + `
-uniform sampler2D uState, uBase, uProt; uniform float uT;
+uniform sampler2D uState, uBase, uProt, uBear; uniform float uT;
 // cloud motion: the paint turns slowly like a storm around the eye of the navy swirl, billows curl at the edges,
 // and the whole deck drifts along the strokes. Flow is shown with two offset phases so it moves forever without smearing.
 const vec2 IMG = vec2(1344.0, 756.0), EYE = vec2(205.0, 160.0);
@@ -109,8 +109,8 @@ vec2 vel(vec2 P, float t){                                  // painting pixels p
  vec2 d = P - EYE; float r = length(d), R = 260.0, k = r/R;
  vec2 spin = vec2(d.y, -d.x)/max(r, 1.0)*3.5*2.0*k/(1.0 + k*k);              // the storm turns around its eye
  vec2 drift = vec2(0.83, -0.55)*0.7;                                           // the deck drifts along the strokes
- vec2 billow = curl(P/190.0 + vec2(t*0.015, -t*0.01))*2.6 + curl(P/70.0 - vec2(t*0.03, 0.0))*0.9;   // billows curl
- return spin + drift + billow;
+ vec2 billow = curl(P/190.0 + vec2(t*0.0105, -t*0.007))*2.6 + curl(P/70.0 - vec2(t*0.021, 0.0))*0.9;   // billows curl
+ return (spin + drift + billow)*0.7;
 }
 vec2 toScreen(vec2 dP){ return vec2(dP.x/(uMap.x*IMG.x), dP.y/(uMap.z*IMG.y)); }  // painting px -> screen px
 vec3 colAt(vec2 q){ return texture2D(uState, q/uRes).rgb; }
@@ -123,7 +123,8 @@ void main(){
  vec2 P = paintUV(px)*IMG;
  float PER = 7.0, off = snoise(P/420.0)*0.5 + 0.5;                     // neighbouring areas change phase at different moments
  float fa = fract(uT/PER + off), fb = fract(uT/PER + off + 0.5), wa = 1.0 - abs(2.0*fa - 1.0), wb = 1.0 - wa;
- vec2 v = vel(P, uT)*keep;
+ vec4 bm = texture2D(uBear, P/IMG); float still = bm.r;
+ vec2 v = vel(P, uT)*bm.g;
  vec2 qa = px - toScreen(v*(fa - 0.5)*PER), qb = px - toScreen(v*(fb - 0.5)*PER);
  vec3 ca = colAt(qa), cb = colAt(qb), m = wa*meanAt(qa) + wb*meanAt(qb);
  vec3 col = m + (wa*ca + wb*cb - m)/sqrt(wa*wa + wb*wb);                // keep the paint's full contrast while phases blend
@@ -142,6 +143,9 @@ void main(){
  // fresh, wet paint: its new ridges carry a soft sheen
  float wet = clamp(abs(c.a - texture2D(uBase, (wa > wb ? qa : qb)/uRes).a)*10.0, 0.0, 1.0)*keep;
  col += lamp*(pow(max(dot(Nn, Hv), 0.0), 14.0)*0.22 + max(dot(Nn, L) - L.z, 0.0)*0.38)*wet*(0.6 + 0.4*pool);
+ // the bear never moves: inside it and along its cut edge, show the painting exactly as it is
+ vec3 fixedCol = texture2D(uState, t).rgb*mix(0.98, 0.8 + 0.36*pool, keep);
+ col = mix(col, fixedCol, still);
  gl_FragColor = vec4(clamp(col, 0.0, 1.0), 1.0);
 }`;
 const sh = (t, src) => { const o = gl.createShader(t); gl.shaderSource(o, src); gl.compileShader(o); if (!gl.getShaderParameter(o, gl.COMPILE_STATUS)) console.error(gl.getShaderInfoLog(o)); return o; };
@@ -158,13 +162,13 @@ const params = () => { [gl.TEXTURE_MIN_FILTER, gl.TEXTURE_MAG_FILTER].forEach((k
 const tex = (unit, t) => { gl.activeTexture(gl.TEXTURE0 + unit); gl.bindTexture(gl.TEXTURE_2D, t); };
 const target = () => ({ t: gl.createTexture(), f: gl.createFramebuffer() });
 const size = (F, w, h) => { tex(7, F.t); gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, w, h, 0, gl.RGBA, gl.UNSIGNED_BYTE, null); params(); gl.bindFramebuffer(gl.FRAMEBUFFER, F.f); gl.framebufferTexture2D(gl.FRAMEBUFFER, gl.COLOR_ATTACHMENT0, gl.TEXTURE_2D, F.t, 0); };
-const orig = gl.createTexture(), h0 = gl.createTexture(), prot = gl.createTexture(), base = target(), state = target(), scratch = target(), loads = [target(), target()];
+const orig = gl.createTexture(), h0 = gl.createTexture(), prot = gl.createTexture(), bearT = gl.createTexture(), base = target(), state = target(), scratch = target(), loads = [target(), target()];
 loads.forEach((F) => size(F, N, 1)); gl.bindFramebuffer(gl.FRAMEBUFFER, null);
 let TW = 0, got = 0, ready = false;
-const image = (t, src, fmt, onload) => { const im = new Image(); im.onload = () => { tex(0, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, im); params(); if (onload) onload(im); if (++got === 3) prepare(); }; im.src = src; };
+const image = (t, src, fmt, onload) => { const im = new Image(); im.onload = () => { tex(0, t); gl.texImage2D(gl.TEXTURE_2D, 0, fmt, fmt, gl.UNSIGNED_BYTE, im); params(); if (onload) onload(im); if (++got === 4) prepare(); }; im.src = src; };
 const big = Math.max(screen.width, screen.height)*(devicePixelRatio || 1) > 2200 && gl.getParameter(gl.MAX_TEXTURE_SIZE) >= 4096;
 image(orig, big ? 'assets/hero-4k.jpg?v=8' : 'assets/hero-2k.jpg?v=8', gl.RGB, (im) => { TW = im.naturalWidth; });
-image(h0, 'assets/thickness.jpg?v=6', gl.LUMINANCE); image(prot, 'assets/protect.png?v=6', gl.LUMINANCE);
+image(h0, 'assets/thickness.jpg?v=6', gl.LUMINANCE); image(bearT, 'assets/bear.png?v=1', gl.RGB); image(prot, 'assets/protect.png?v=6', gl.LUMINANCE);
 
 function layout() {
   vw = cv.clientWidth || innerWidth; vh = cv.clientHeight || innerHeight; dpr = Math.min(2, devicePixelRatio || 1);
@@ -251,7 +255,7 @@ const frame = (now) => {
   const t = fixedT !== null ? fixedT : reduce ? 0 : (now - t0)/1000;
   if (!pos) stroke0 = null;
   brush(now, dt);
-  if (ready) { use(P.show); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); tex(1, state.t); tex(2, prot); tex(3, base.t);
+  if (ready) { use(P.show); gl.bindFramebuffer(gl.FRAMEBUFFER, null); gl.viewport(0, 0, W, H); tex(1, state.t); tex(2, prot); tex(3, base.t); tex(6, bearT); gl.uniform1i(U(P.show, 'uBear'), 6);
     gl.uniform1i(U(P.show, 'uState'), 1); gl.uniform1i(U(P.show, 'uProt'), 2); gl.uniform1i(U(P.show, 'uBase'), 3); gl.uniform1f(U(P.show, 'uT'), t); draw(); }
   if ((!reduce || fixedT !== null) && visible) requestAnimationFrame(frame); else running = false;
 };
