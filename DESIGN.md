@@ -40,3 +40,7 @@ North European editorial: a pure white page, one grotesk (Geist) in few sizes, s
 - Meta text is always 12px and sits in grid columns.
 - No shadows and no rounded corners except the pill nav.
 - Respect `prefers-reduced-motion`.
+
+## About section
+Order: tagline (display size) → statement (h2, starts on the story column) → origin row (5fr image 4:5 / 7fr name story) → approach (three columns, 1px ink rule on top, number, h3, grey body) → facts strip (meta `dl`, 4 columns, 2 on phone).
+Copy rules: tagline "Design. Create. Amplify." with full stops; no founder name or photo, no founding year, no client list until there are real ones.
