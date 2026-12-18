@@ -45,6 +45,7 @@ North European editorial: a pure white page, one grotesk (Geist) in few sizes, s
 Order: tagline (display size) → statement (h2, starts on the story column) → origin row (5fr image 4:5 / 7fr name story) → approach (three columns, 1px ink rule on top, number, h3, grey body) → facts strip (meta `dl`, 3 columns on the approach columns, 2 on phone).
 
 ## Alignment
-- One 5fr / 7fr split (gap 48px) is shared by Services and About, so the service text, the About statement and the name story start on the same vertical line.
+- Services: list 8fr on the left, brand film 4fr (2:3) on the right, gap 48px. The film's top and bottom match the first and last rule of the list; the three rows share the height evenly. On phone the list comes first, then the film.
+- About: 5fr / 7fr split; the statement starts on the name-story column.
 - Landing topbar and foot use the same three-part grid (1fr auto 1fr): left item, true centre, right item. The Hong Kong clock sits exactly under "Creative · Digital · AI".
 Copy rules: tagline "Design. Create. Amplify." with full stops; no founder name or photo, no founding year, no client list until there are real ones.
