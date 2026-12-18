@@ -42,7 +42,8 @@ sup.count { font-size: 0.42em; vertical-align: 0.95em; margin-left: 0.15em; lett
 
 /* ---------- landing: painting left, index right ---------- */
 .landing { display: grid; grid-template-columns: 1fr 1fr; height: 100svh; min-height: 620px; }
-.landing .art { position: relative; overflow: hidden; background: var(--navy); }
+/* the still painting sits underneath: shown while the live one loads, and kept if the browser cannot run WebGL */
+.landing .art { position: relative; overflow: hidden; background: var(--navy) url("assets/hero-2k.jpg?v=8") 50% 51% / cover no-repeat; }
 .landing .art canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; opacity: 0; transition: opacity 1.2s ease; touch-action: pan-y; }
 .ready .landing .art canvas { opacity: 1; }
 .landing .art .logo { position: absolute; top: var(--s6); left: var(--margin); z-index: 2; }
@@ -64,7 +65,7 @@ sup.count { font-size: 0.42em; vertical-align: 0.95em; margin-left: 0.15em; lett
 .list:hover a { color: var(--ink-3); }
 .list a:hover, .list a:focus-visible { color: var(--ink); outline: none; }
 .list a:hover .go, .list a:focus-visible .go { opacity: 1; transform: none; }
-.foot p { margin: 0; max-width: 30ch; }
+.foot p, .topbar > span:first-child { margin: 0; white-space: nowrap; }
 .socials { display: flex; gap: var(--s4); }
 .socials a:hover { color: var(--ink-2); }
 

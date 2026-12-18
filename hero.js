@@ -6,6 +6,7 @@ const FOCUS = { x: 668, y: 386 };           // the bear; kept in view when the s
 const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const cv = document.getElementById('paint');
 const gl = cv.getContext('webgl', { antialias: false, alpha: false, premultipliedAlpha: false });
+if (!gl) return;                            // no WebGL: the still painting behind the canvas stays
 const N = 32;                               // bristles
 let vw = 0, vh = 0, dpr = 1, s = 1, ox = 0, oy = 0, W = 0, H = 0, map = [0, 0, 0, 0];
 
