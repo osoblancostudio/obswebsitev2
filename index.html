@@ -5,10 +5,19 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oso Blanco Studio</title>
 <meta name="description" content="Oso Blanco Studio — an independent creative studio for content, digital and AI.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Oso Blanco Studio">
+<meta property="og:title" content="Oso Blanco Studio">
+<meta property="og:description" content="Design. Create. Amplify. A Hong Kong studio for content, digital and AI.">
+<meta property="og:image" content="https://osoblancostudio.github.io/obswebsitev2/assets/og.jpg">
+<meta property="og:url" content="https://osoblancostudio.github.io/obswebsitev2/">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/hero-2k.jpg">
-<link rel="stylesheet" href="site.css?v=7">
+<link rel="preload" as="image" href="assets/hero-2k.jpg?v=8" media="(max-width: 1600px)">
+<link rel="stylesheet" href="site.css?v=8">
 </head>
 <body>
 
@@ -30,7 +39,7 @@
    <a href="mailto:osoblancostudio@gmail.com">osoblancostudio@gmail.com</a>
   </div>
   <ul class="list">
-   <li><a href="#works"><span class="n">01</span><span>Works<sup class="count">12</sup></span><span class="go">→</span></a></li>
+   <li><a href="#works"><span class="n">01</span><span>Works<sup class="count">1</sup></span><span class="go">→</span></a></li>
    <li><a href="#services"><span class="n">02</span><span>Services</span><span class="go">→</span></a></li>
    <li><a href="#about"><span class="n">03</span><span>About</span><span class="go">→</span></a></li>
    <li><a href="#contact"><span class="n">04</span><span>Contact</span><span class="go">→</span></a></li>
@@ -38,7 +47,7 @@
   <div class="foot meta">
    <p class="muted">Imagine further. Work smarter.</p>
    <span class="mid muted">Hong Kong — <span id="clock">--:--</span></span>
-   <span class="socials"><a href="#">Instagram</a><a href="#">LinkedIn</a></span>
+   <span class="socials"><a href="https://www.instagram.com/osoblanco.studio/" target="_blank" rel="noopener">Instagram</a></span>
   </div>
  </div>
 </header>
@@ -47,13 +56,13 @@
  <!-- works -->
  <section class="block" id="works">
   <div class="head">
-   <h2>Selected Works<sup class="count" id="wcount">12</sup></h2>
+   <h2>Selected Works<sup class="count" id="wcount">1</sup></h2>
    <div class="toggle" role="group" aria-label="View">
     <button type="button" data-view="grid" aria-pressed="true">Grid</button>
     <button type="button" data-view="list" aria-pressed="false">List</button>
    </div>
   </div>
-  <div class="filters meta">
+  <div class="filters meta" hidden>
    <span class="lab">Service</span>
    <div class="opts" role="group" aria-label="Filter by service">
     <button type="button" data-f="all" aria-pressed="true">All</button>
@@ -125,13 +134,13 @@
  <div class="cols meta">
   <span>Oso Blanco Studio®</span>
   <span class="muted">Creative<br>Digital transformation<br>AI products</span>
-  <span class="muted">Instagram<br>LinkedIn</span>
+  <a class="muted" href="https://www.instagram.com/osoblanco.studio/" target="_blank" rel="noopener">Instagram ↗</a>
   <a href="#top" style="text-align:right">Back to top ↑</a>
  </div>
 </footer>
 
 <div class="peek" id="peek" aria-hidden="true"></div>
 <script src="hero.js?v=10"></script>
-<script src="home.js?v=3"></script>
+<script src="home.js?v=4"></script>
 </body>
 </html>
