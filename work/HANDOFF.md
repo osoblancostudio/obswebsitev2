@@ -3,12 +3,9 @@
 ## Overview
 The first project page on the Oso Blanco v2 site. Visitors arrive from **Selected Works** on the home page. The page has to show three AI stills (ruby ring, necklace set, sapphire ring) and one AI film (ring unfolding into a bangle, 9:16), and tell the story behind them.
 
-Three layout concepts share one template:
-- **A. Editorial** (`treasure-a.html`): a long scroll. Title and facts, then a triptych, the idea, the ruby still beside the film it became (both at native size, never enlarged), a pair of stills, credits, and the next project.
-- **B. Unfold** (`treasure-b.html`): a 50/50 split. The film is pinned on the left and scrubbed by scrolling, so the ring becomes the bangle as the reader moves through three chapters. The stills follow.
-- **C. Gallery wall** (`treasure-c.html`): four full-height portrait panels. The chosen one opens up, the others fold into slim labelled strips. A four-step process row follows.
+Layout: **A. Editorial** (`treasure-a.html`), chosen. A long scroll: title and facts, then a triptych, the idea, the ruby still beside the film it became (both at native size, never enlarged), a pair of stills, credits, and a link back to all works. Two other concepts (B. Unfold, a scroll-scrubbed film; C. Gallery wall) were explored and removed; they remain in the git history.
 
-Every concept needs the client's copy: the brief, the idea and the credits. Current text marked "Draft" is a placeholder.
+The text in "The idea" is a first draft to check with the client.
 
 ## Layout
 - **Grid:** 12 columns. Page edge `--margin` (40px; 20px under 900px). Media gutters `--gap` (4px).
