@@ -1,9 +1,9 @@
 # Handoff spec: Case study — Treasure Jewellery
 
 ## Overview
-The first project page on the Oso Blanco v2 site. Visitors arrive from **Selected Works** on the home page. The page has to show three AI stills (ruby ring, necklace set, sapphire ring) and one AI film (ring unfolding into a bangle, 9:16), and tell the story behind them.
+The first project page on the Oso Blanco v2 site. Visitors arrive from **Selected Works** on the home page. The page has to show five AI images (ruby ring, necklace set, sapphire ring, sapphire necklace, the same necklace worn) and one AI film (ring unfolding into a bangle, 9:16), and tell the story behind them.
 
-Layout: **A. Editorial** (`treasure-a.html`), chosen. A long scroll: title and facts, then a triptych, the idea, the ruby still beside the film it became (both at native size, never enlarged), a pair of stills, credits, and a link back to all works. Two other concepts (B. Unfold, a scroll-scrubbed film; C. Gallery wall) were explored and removed; they remain in the git history.
+Layout: **A. Editorial** (`treasure-a.html`), chosen. A long scroll: title and facts, then a triptych, the idea, the ruby still beside the film it became (both at native size, never enlarged), the sapphire necklace as a still (9:16) beside the same necklace worn (4:5), columns 45:64 so both stand the same height uncropped, credits, and a link back to all works. Two other concepts (B. Unfold, a scroll-scrubbed film; C. Gallery wall) were explored and removed; they remain in the git history.
 
 The text in "The idea" is a first draft to check with the client.
 
@@ -12,7 +12,7 @@ The text in "The idea" is a first draft to check with the client.
 - **Sticky top bar** (all concepts): `← Works` | logo (30px high, black, links to the home page) | `Next project →`, meta size, white at 86% with a blur.
 - **Facts block:** a `<dl>` in 4 columns (Client, Services, Year, Deliverables). Deliverables name the kinds of work, never quantities. 2 columns on phones.
 - **Media:** stills and film are 9:16 originals.
-  - A: triptych 9:16, still-and-film pair 9:16 (max 92svh), crop pair 4:5. Never scale the 720px film beyond its own width on a 1x screen.
+  - A: triptych 9:16, still-and-film pair 9:16 (max 92svh), closing pair 9:16 + 4:5. Never scale the 720px film beyond its own width on a 1x screen.
   - B: film panel 100svh, `object-fit: cover`.
   - C: panels at `calc(100svh − 170px)`, minimum 520px.
 

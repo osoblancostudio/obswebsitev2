@@ -176,7 +176,7 @@ section.block { padding: var(--s9) var(--margin) var(--s8); }
   .statement { margin-left: 0; margin-bottom: var(--s9); }
   .origin, .approach { grid-template-columns: 1fr; } .origin { gap: var(--s5); margin-bottom: var(--s9); } .approach { gap: var(--s6); }
   .approach h3 { margin-top: var(--s4); }
-  .facts { grid-template-columns: 1fr 1fr; row-gap: var(--s4); } .facts div:last-child { grid-column: 1 / -1; }
+  .facts { grid-template-columns: 1fr 1fr; row-gap: var(--s4); } .about .facts div:last-child { grid-column: 1 / -1; }
   .head { flex-direction: column; gap: var(--s4); }
   .pill .brand { display: none; } .pill { padding-left: 5px; }
 }
