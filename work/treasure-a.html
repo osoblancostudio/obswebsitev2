@@ -21,11 +21,11 @@
  .duo .media { aspect-ratio: 9 / 16; }
  .duo .cap { display: flex; flex-direction: column; padding: var(--s2) 0 0; }
  .duo { padding: var(--s9) 0 var(--s8); }
- /* second row: still, story, worn, on the same three columns as the row above */
- .tri .mid { display: flex; flex-direction: column; justify-content: space-between; padding: var(--s5) var(--s6); } .tri .mid p { margin: 0; }
+ /* second row: story, still, worn, on the same three columns as the row above */
+ .tri .mid { display: flex; flex-direction: column; justify-content: space-between; padding: var(--s5) var(--s6) var(--s4) 0; } .tri .mid p { margin: 0; }
  .tri .mid .lede { font-size: var(--t-h2); line-height: 1.15; margin-bottom: var(--s5); }
  .credits { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); padding: var(--s9) var(--margin); }
- @media (max-width: 1200px) { .tri .mid { padding: var(--s4); } .tri .mid .lede { font-size: var(--t-h3); margin-bottom: var(--s4); } }
+ @media (max-width: 1200px) { .tri .mid { padding: var(--s4) var(--s4) var(--s4) 0; } .tri .mid .lede { font-size: var(--t-h3); margin-bottom: var(--s4); } }
  @media (max-width: 900px) { .intro, .tri, .duo { grid-template-columns: 1fr; } .tri .mid { padding: var(--s7) 0; gap: var(--s5); } .tri .mid .lede { font-size: var(--t-h2); } .credits { grid-template-columns: 1fr 1fr; } }
 </style></head><body>
 <div class="bar meta"><a href="../index.html#works">← Works</a><a class="home" href="../index.html" aria-label="Oso Blanco Studio — home"><img src="../assets/logo.png" alt="Oso Blanco Studio"></a><a class="r" href="../index.html#works">All works →</a></div>
@@ -40,8 +40,8 @@
  <div class="media"><img src="treasure/necklace.jpg" alt="Diamond and yellow diamond flower necklace on green velvet gift boxes tied with burgundy ribbon"><span class="tag meta">Still 01 — Necklace set</span></div>
  <div class="media"><video src="treasure/ring-to-bangle.mp4" poster="treasure/poster-ring.jpg" autoplay muted loop playsinline aria-label="Film: a ruby and diamond ring unfolds into a bangle on red satin"></video><span class="tag meta">Film — Ring to bangle</span></div>
  <div class="media"><img src="treasure/sapphire.jpg" alt="Sapphire and diamond ring tied into a red velvet bow on white"><span class="tag meta">Still 02 — Sapphire ring</span></div>
- <div class="media"><img src="treasure/sapphire-necklace.jpg" alt="Sapphire bead necklace with diamond flowers and a tassel, draped over stacked red velvet gift boxes" width="1200" height="2133"><span class="tag meta">Still 03 — Sapphire necklace</span></div>
  <div class="mid"><span class="meta">The idea</span><div><p class="lede">Every piece is a gift waiting to be opened.</p><p class="muted">A holiday collection should feel like a present before it is ever worn. So each piece was staged as a gift: deep velvet, burgundy ribbon and a single hard light, letting the stones do the talking. The film takes the idea one step further, as one ring opens into a bangle in ten seconds, showing the collection's two-in-one design without a word.</p></div></div>
+ <div class="media"><img src="treasure/sapphire-necklace.jpg" alt="Sapphire bead necklace with diamond flowers and a tassel, draped over stacked red velvet gift boxes" width="1200" height="2133"><span class="tag meta">Still 03 — Sapphire necklace</span></div>
  <div class="media"><img src="treasure/sapphire-worn.jpg" alt="The same sapphire necklace worn with an ivory satin dress and a white fur stole" width="1600" height="2001"><span class="tag meta right">Still 04 — Worn</span></div>
 </section>
 <section class="duo">

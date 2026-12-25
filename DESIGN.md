@@ -45,7 +45,7 @@ North European editorial: a pure white page, one grotesk (Geist) in few sizes, s
 Order: tagline (display size) → statement (h2, starts on the story column) → origin row (5fr image 4:5 / 7fr name story) → approach (three columns, 1px ink rule on top, number, h3, grey body) → facts strip (meta `dl`, 3 columns on the approach columns, 2 on phone).
 
 ## Alignment
-- Services: lead line and short intro (8fr / 4fr), then four rows beside the film (8fr / 4fr). Each row is name, client question with a plain explanation, and what is included. The film takes its height from the list. On phone the list comes first, then the film.
+- Services: lead line and short intro (8fr / 4fr); "What we offer", four columns that are always visible; "Where it helps", four client questions, one open at a time, beside the film (2:3). On phone the offer is two columns and the film comes last.
 - Service names are the same everywhere: Branding, Images & Film, Websites, AI Tools & Training.
 - About: 5fr / 7fr split; the statement starts on the name-story column.
 - Landing topbar and foot use the same three-part grid (1fr auto 1fr): left item, true centre, right item. The Hong Kong clock sits exactly under "Creative · Digital · AI".

@@ -123,20 +123,29 @@ section.block { padding: var(--s9) var(--margin) var(--s8); }
 /* services list on the left, brand film on the right; both share the same top and bottom edge */
 .svc-wrap { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--s7); align-items: stretch; }
 .svc-wrap .svc { order: 1; display: flex; flex-direction: column; }
-.svc-wrap .svc > li { flex: 1; }
-.svc-wrap .mood { order: 2; position: relative; } .mood .media { position: absolute; inset: 0; }
+.svc-wrap .mood { order: 2; position: relative; width: 100%; aspect-ratio: 2 / 3; min-height: 100%; } .mood .media { position: absolute; inset: 0; }
 .mood { margin: 0; }
 .mood .media { height: 100%; overflow: hidden; background: var(--paper-2); }
 .mood video { display: block; width: 100%; height: 100%; object-fit: cover; }
 /* services */
-.svc { list-style: none; margin: 0; padding: 0; }
-.svc > li { display: grid; grid-template-columns: 1.15fr 1.7fr 0.9fr; gap: var(--s5); padding: var(--s5) 0; border-top: 1px solid var(--line); }
-.svc > li:last-child { border-bottom: 1px solid var(--line); }
-.svc h3 { margin: 0; font-weight: 400; font-size: var(--t-h2); letter-spacing: var(--track-h); line-height: 1.1; }
-.svc .nm h3 { margin-top: var(--s2); }
-.svc p { margin: 0; max-width: 54ch; } .svc .why .meta { margin-top: var(--s3); }
-.svc .q { font-size: var(--t-h3); letter-spacing: -0.01em; line-height: 1.25; margin-bottom: var(--s3); }
-.gets { list-style: none; margin: 0; padding: 0; } .gets li { padding-bottom: var(--s1); }
+/* what we offer: four plain columns */
+.olab { margin: 0 0 var(--s4); font-weight: 400; }
+.offer { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s6) var(--s5); margin-bottom: var(--s9); }
+.offer > div { border-top: 1px solid var(--ink); padding-top: var(--s4); }
+.offer h4 { margin: 0 0 var(--s6); font-weight: 400; font-size: clamp(24px, 2vw, 32px); letter-spacing: var(--track-h); line-height: 1.1; }
+.offer ul { list-style: none; margin: 0; padding: 0; } .offer li { padding: var(--s2) 0; border-top: 1px solid var(--line); color: var(--ink-2); }
+/* where it helps: one question open at a time (native details, works without script) */
+.svc details { flex: 1; border-top: 1px solid var(--line); padding: var(--s5) 0; } .svc details[open] { flex: 2; }
+.svc details:last-child { border-bottom: 1px solid var(--line); }
+.svc summary { display: grid; grid-template-columns: 40px 1fr 24px; gap: 0 var(--s4); cursor: pointer; list-style: none; }
+.svc summary::-webkit-details-marker { display: none; }
+.svc .t { display: grid; gap: var(--s1); }
+.svc .q { font-size: var(--t-h2); letter-spacing: var(--track-h); line-height: 1.12; color: var(--ink-2); transition: color var(--fast); }
+.svc summary:hover .q, .svc [open] .q { color: var(--ink); }
+.svc .pm { position: relative; width: 11px; height: 11px; justify-self: end; margin-top: 3px; }
+.svc .pm::before, .svc .pm::after { content: ""; position: absolute; background: var(--ink); left: 0; right: 0; top: 5px; height: 1px; transition: transform var(--fast); }
+.svc .pm::after { transform: rotate(90deg); } .svc [open] .pm::after { transform: none; }
+.svc .more { padding: var(--s4) 40px 0 calc(40px + var(--s4)); } .svc .more p { margin: 0; max-width: 54ch; } .svc .more p + p { margin-top: var(--s3); }
 .lead { display: grid; grid-template-columns: minmax(0, 8fr) minmax(0, 4fr); gap: var(--s7); align-items: end; margin-bottom: var(--s8); }
 .lead p { margin: 0; } .lead .big { font-size: clamp(40px, 4.6vw, 76px); letter-spacing: var(--track-tight); line-height: 1.02; max-width: 15ch; }
 .sure { margin: var(--s6) 0 0; font-size: var(--t-h3); letter-spacing: -0.01em; }
@@ -176,7 +185,8 @@ section.block { padding: var(--s9) var(--margin) var(--s8); }
   .card .cap { flex-direction: column; gap: 0; padding-bottom: var(--s4); }
   .filters .lab { grid-column: span 4; } .filters .opts { grid-column: span 8; }
   .row { grid-template-columns: 1fr auto; } .row .n, .row .s { display: none; }
-  .svc > li { grid-template-columns: 1fr; gap: var(--s4); }
+  .offer { grid-template-columns: 1fr 1fr; gap: var(--s6) var(--s4); } .offer h4 { margin-bottom: var(--s4); }
+  .svc summary { grid-template-columns: 1fr 24px; } .svc .n { display: none; } .svc .more { padding-left: 0; } .svc .q { font-size: 26px; }
   .svc-wrap, .lead { grid-template-columns: minmax(0, 1fr); } .lead { gap: var(--s5); } .svc-wrap .mood { aspect-ratio: 2 / 3; }
   .cols { grid-template-columns: 1fr 1fr; }
   .statement { margin-left: 0; margin-bottom: var(--s9); }

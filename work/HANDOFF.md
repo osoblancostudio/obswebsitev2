@@ -3,7 +3,7 @@
 ## Overview
 The first project page on the Oso Blanco v2 site. Visitors arrive from **Selected Works** on the home page. The page has to show five AI images (ruby ring, necklace set, sapphire ring, sapphire necklace, the same necklace worn) and one AI film (ring unfolding into a bangle, 9:16), and tell the story behind them.
 
-Layout: **A. Editorial** (`treasure-a.html`), chosen. A long scroll: title and facts, then two rows on the same three columns (necklace, film, sapphire ring; sapphire necklace, the idea, the necklace worn), the ruby still beside the film it became (both at native size, never enlarged), credits, and a link back to all works. Two other concepts (B. Unfold, a scroll-scrubbed film; C. Gallery wall) were explored and removed; they remain in the git history.
+Layout: **A. Editorial** (`treasure-a.html`), chosen. A long scroll: title and facts, then two rows on the same three columns (necklace, film, sapphire ring; the idea, sapphire necklace, the necklace worn), the ruby still beside the film it became (both at native size, never enlarged), credits, and a link back to all works. Two other concepts (B. Unfold, a scroll-scrubbed film; C. Gallery wall) were explored and removed; they remain in the git history.
 
 The text in "The idea" is a first draft to check with the client.
 
