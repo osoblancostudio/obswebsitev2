@@ -4,7 +4,7 @@
 const TONES = { navy: ['#1b2740', '#2b3a57', 1], cream: ['#f2f2f2', '#e4e4e4', 0], stone: ['#cfd0d1', '#babcbe', 0], sage: ['#a8b0b6', '#939ca3', 0], clay: ['#7d8794', '#6a7480', 1], ink: ['#24262a', '#33363b', 1] };
 // Real projects only. Add a line per new project: [name, filter key, service label, tone, image, page].
 const WORKS = [
-  ['Treasure Jewellery', 'content', 'Content Production', 'navy', 'work/treasure/necklace.jpg', 'work/treasure-a.html'],
+  ['Treasure Jewellery', 'content', 'Images & Film', 'navy', 'work/treasure/necklace.jpg', 'work/treasure-a.html'],
 ];
 const fill = (tone) => { const [a, b] = TONES[tone]; return `radial-gradient(120% 90% at 30% 25%, ${a}, ${b})`; };
 const grid = document.getElementById('grid'), rows = document.getElementById('rows'), peek = document.getElementById('peek');
