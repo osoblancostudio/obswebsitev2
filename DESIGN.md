@@ -50,3 +50,9 @@ Order: tagline (display size) → statement (h2, starts on the story column) →
 - About: 5fr / 7fr split; the statement starts on the name-story column.
 - Landing topbar and foot use the same three-part grid (1fr auto 1fr): left item, true centre, right item. The Hong Kong clock sits exactly under "Creative · Digital · AI".
 Copy rules: tagline "Design. Create. Amplify." with full stops; no founder name or photo, no founding year, no client list until there are real ones.
+
+## Motion
+- One rule everywhere (`motion.js`): pieces arrive 20px from the left while fading in (0.7s, neighbours 70ms apart) and pages leave 20px to the right (0.45s). Scrolling glides with Lenis (`vendor/`, MIT).
+- Cursor: the normal pointer stays. A 1px line trails it and settles under anything clickable. It never crosses a picture, and nothing on hover changes a picture.
+- The paint brush on the landing painting is separate and unchanged. Phones get the arrivals and page changes, no line, native scroll. Reduced motion switches everything off.
+- New sections: add their selector to `PIECES`.

@@ -98,8 +98,7 @@ section.block { padding: var(--s9) var(--margin) var(--s8); }
 .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
 .card { display: block; }
 .card .img { position: relative; aspect-ratio: 4 / 5; overflow: hidden; background: var(--paper-2); }
-.card .img i { position: absolute; inset: 0; transition: transform 1.2s var(--ease); }
-.card:hover .img i { transform: scale(1.035); }
+.card .img i { position: absolute; inset: 0; }
 .card .img .ph { position: absolute; left: var(--s3); bottom: var(--s3); color: rgba(18, 19, 21, 0.38); }
 .card.dark .img .ph { color: rgba(236, 230, 218, 0.45); }
 .card .cap { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s2) 0 var(--s5); }
@@ -198,3 +197,10 @@ section.block { padding: var(--s9) var(--margin) var(--s8); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
 [hidden] { display: none !important; }
+
+/* ---------- motion (motion.js): arrive 20px from the left, leave 20px to the right ---------- */
+.mo body { opacity: 0; }                 /* only until motion.js has set the pieces; removed after 2s whatever happens */
+.mv { opacity: 0; translate: -20px 0; }
+.mv.in { opacity: 1; translate: 0 0; transition: opacity 0.7s cubic-bezier(.22,.61,.36,1) var(--d, 0ms), translate 0.7s cubic-bezier(.22,.61,.36,1) var(--d, 0ms); }
+html.lenis, html.lenis body { height: auto; } html.lenis { scroll-behavior: auto; }
+.trail-line { position: fixed; left: 0; top: 0; z-index: 30; height: 1px; width: 0; background: #fff; mix-blend-mode: difference; pointer-events: none; opacity: 0; transition: opacity 0.35s; }
