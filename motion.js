@@ -7,7 +7,7 @@ const STEP = 70;                                          // ms between neighbou
 /* pieces arrive as they come into view, in reading order; afterwards every trace of the motion is removed */
 const PIECES = ['.topbar', '.list li', '.foot', '.head', '.card', '.row', '.lead > *', '.olab', '.offer > div', '.svc-wrap .mood', '.svc details', '.sure',
   '.tagline', '.statement', '.origin > *', '.approach li', 'main .facts > div', '.contact > *',
-  '.intro > div:first-child', '.intro .lede', '.intro .facts > div', '.tri > *', '.duo > div', '.two > *', '.chap > *', '.idea > *', '.three > *', '.credits > *', '.next'].join(',');
+  '.intro > div:first-child', '.intro .lede', '.intro .facts > div', '.tri > *', '.duo > div', '.two > *', '.chap > *', '.idea > *', '.credits > *', '.next'].join(',');
 const eye = new IntersectionObserver((es) => es.filter((e) => e.isIntersecting).forEach((e, n) => {
   const el = e.target, d = Math.min(n * STEP, 420); eye.unobserve(el); el.style.setProperty('--d', d + 'ms'); el.classList.add('in');
   setTimeout(() => { el.classList.remove('mv', 'in'); el.style.removeProperty('--d'); }, d + 900);
