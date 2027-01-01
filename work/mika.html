@@ -21,11 +21,11 @@
  /* a chapter: its name on the left, the words on the story column */
  .chap { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s7); padding: var(--s9) var(--margin) var(--s7); } .chap p { margin: 0; }
  .chap .lede { font-size: var(--t-h2); line-height: 1.2; max-width: 26ch; } .chap .lede + p { margin-top: var(--s5); max-width: 54ch; }
- .idea { padding: var(--s9) var(--margin); } .idea .say { margin: var(--s5) 0 0; font-size: var(--t-display); letter-spacing: var(--track-tight); line-height: 1; max-width: 12ch; }
+ .idea { padding: var(--s9) var(--margin); } .idea .say { margin: var(--s5) 0 0; font-size: var(--t-display); letter-spacing: var(--track-tight); line-height: 1; max-width: 12ch; } .idea .more { margin: var(--s5) 0 0; max-width: 46ch; }
  .credits { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--s5); padding: var(--s9) var(--margin); }
  .sound { all: unset; font-size: var(--t-meta); line-height: 1.35; position: absolute; right: 0; bottom: 0; padding: var(--s3); cursor: pointer; color: rgba(255,255,255,0.88); } .sound:focus-visible { outline: 2px solid #fff; outline-offset: -6px; }
  @media (max-width: 900px) { .intro, .tri, .chap { grid-template-columns: 1fr; } .chap { gap: var(--s5); padding-bottom: var(--s6); } .idea { padding-block: var(--s7); }
-  .port.tri, .camp.tri, .box.tri { grid-template-columns: 1fr 1fr; } .port.tri > :first-child, .camp.tri > :first-child, .box.tri > :first-child { grid-column: 1 / -1; } .two .tag { display: none; } .credits { grid-template-columns: 1fr 1fr; } }
+  .port.tri, .camp.tri, .box.tri { grid-template-columns: 1fr 1fr; } .port.tri > :first-child, .camp.tri > :first-child, .box.tri > :first-child { grid-column: 1 / -1; } .credits { grid-template-columns: 1fr 1fr; } }
 </style><script>document.documentElement.classList.add("mo");setTimeout(()=>document.documentElement.classList.remove("mo"),2000)</script>
 </head><body>
 <div class="bar meta"><a href="../index.html#works">← Works</a><a class="home" href="../index.html" aria-label="Oso Blanco Studio — home"><img src="../assets/logo.png" alt="Oso Blanco Studio"></a><a class="r" href="../index.html#works">All works →</a></div>
@@ -51,10 +51,10 @@
 
 <section class="two port">
  <div class="media"><img src="mika/wordmark.jpg" alt="The Mika wordmark and the words Body, Soul, Skin, pressed into golden textured paper beneath contour lines" loading="lazy"></div>
- <div class="media"><img src="mika/letter.jpg" alt="Close view of the letter A in Mika, its curve shaped like a drop of water" loading="lazy"><span class="tag meta">The drop inside the A</span></div>
+ <div class="media"><img src="mika/letter.jpg" alt="Close view of the letter A in Mika, its curve shaped like a drop of water" loading="lazy"><span class="tag meta">Letter detail</span></div>
 </section>
 
-<section class="idea"><span class="meta">The idea</span><p class="say">Care begins beneath the surface.</p></section>
+<section class="idea"><span class="meta">The idea</span><p class="say">Care begins beneath the surface.</p><p class="muted more">A stone meets still water, and the calm travels outwards. We built Mika on that movement.</p></section>
 <section class="tri port">
  <div class="media"><img src="mika/tagline.jpg" alt="The line A conversation with your skin, crossed by a single raised thread" loading="lazy"><span class="tag meta">A conversation with your skin</span></div>
  <div class="media"><img src="mika/lines.jpg" alt="Flowing raised lines beneath the Mika wordmark on sage paper" loading="lazy"><span class="tag meta">Flow lines</span></div>
@@ -83,7 +83,7 @@
  <div class="media"><img src="mika/rows-near.jpg" alt="Mika boxes close together in low, warm light" loading="lazy"></div>
 </section>
 
-<section class="credits meta"><span class="dim">Credits</span><span>Brand and packaging<br><span class="muted">Oso Blanco Studio</span></span><span>Creative direction and production<br><span class="muted">Oso Blanco Studio, AI</span></span><span>Client<br><span class="muted">Mika</span></span></section>
+<section class="credits meta"><span class="dim">Credits</span><span>Brand and packaging<br><span class="muted">Oso Blanco Studio</span></span><span>Creative direction and production<br><span class="muted">Oso Blanco Studio, Rendering and AI</span></span><span>Client<br><span class="muted">Mika</span></span></section>
 <a class="next" href="treasure-a.html"><span class="meta muted">Next project</span><span class="big">Treasure Jewellery →</span></a>
 <script>
 // the film starts silent; this only ever plays sound when it is asked to
