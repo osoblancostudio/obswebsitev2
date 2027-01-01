@@ -19,3 +19,4 @@
 .next .big { font-size: var(--t-display); letter-spacing: var(--track-tight); line-height: 1; }
 .next .big:hover { color: var(--ink-2); }
 @media (max-width: 900px) { .facts { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 900px) { .next { display: block; } .next .big { display: block; margin-top: var(--s3); font-size: clamp(28px, 8.4vw, 56px); white-space: nowrap; } }

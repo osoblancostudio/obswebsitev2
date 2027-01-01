@@ -84,3 +84,7 @@ The B scrub and the looping films should also stop for reduced-motion users. Tha
 - **C:** the panels form a `tablist` with `role="tab"`, `tabindex="0"`, Enter or Space to open, and `aria-selected` on the open one. Add `aria-controls` once real captions are written.
 - **Films are muted** and have no sound, so no captions are needed. If a version with sound is added, it needs a visible play/pause control.
 - **Contrast:** captions on media read the picture underneath them (`case.js`) and turn black on light areas, e.g. "Still 02" on the white sapphire shot. C also has a soft gradient behind its labels. Fact labels in `--ink-3` are decorative; the values carry the meaning.
+
+## Mika (`mika.html`)
+Order: title and facts; contours, film, box on water (9:16); the brief; wordmark and letter (4:5); the idea with Body, Soul, Skin; tagline, flow lines, monogram (4:5); the packaging on white (1:1, cut from the packshot sheet); the campaign (2:3); credits; next project.
+The film starts silent with a sound button. The back of the box is left out on purpose: its text is placeholder copy.

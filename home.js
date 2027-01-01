@@ -4,6 +4,7 @@
 const TONES = { navy: ['#1b2740', '#2b3a57', 1], cream: ['#f2f2f2', '#e4e4e4', 0], stone: ['#cfd0d1', '#babcbe', 0], sage: ['#a8b0b6', '#939ca3', 0], clay: ['#7d8794', '#6a7480', 1], ink: ['#24262a', '#33363b', 1] };
 // Real projects only. Add a line per new project: [name, filter key, service label, tone, image, page].
 const WORKS = [
+  ['Mika', 'brand', 'Branding', 'sage', 'work/mika/water.jpg', 'work/mika.html'],
   ['Treasure Jewellery', 'content', 'Images & Film', 'navy', 'work/treasure/necklace.jpg', 'work/treasure-a.html'],
 ];
 const fill = (tone) => { const [a, b] = TONES[tone]; return `radial-gradient(120% 90% at 30% 25%, ${a}, ${b})`; };
@@ -11,7 +12,7 @@ const grid = document.getElementById('grid'), rows = document.getElementById('ro
 WORKS.forEach(([name, key, label, tone, img, href], i) => {
   const n = String(i + 1).padStart(2, '0');
   grid.insertAdjacentHTML('beforeend', `<a class="card${TONES[tone][2] ? ' dark' : ''}" href="${href || '#'}" data-k="${key}"><div class="img"><i style="background:${img ? `center/cover url(${img})` : fill(tone)}"></i>${img ? '' : `<span class="ph meta">Image ${n}</span>`}</div><div class="cap meta"><span>${name}</span><span class="muted">${label}</span></div></a>`);
-  rows.insertAdjacentHTML('beforeend', `<a class="row" href="${href || '#'}" data-k="${key}" data-tone="${tone}"${img ? ` data-img="${img}"` : ''}><span class="n meta dim">${n}</span><span class="t">${name}</span><span class="s meta muted">${label}</span><span class="meta muted">${img ? 'Treasure Jewellery' : 'Oso Blanco Studio'}</span><span class="y meta muted">2026</span></a>`);
+  rows.insertAdjacentHTML('beforeend', `<a class="row" href="${href || '#'}" data-k="${key}" data-tone="${tone}"${img ? ` data-img="${img}"` : ''}><span class="n meta dim">${n}</span><span class="t">${name}</span><span class="s meta muted">${label}</span><span class="meta muted">${img ? name : 'Oso Blanco Studio'}</span><span class="y meta muted">2026</span></a>`);
 });
 // a quiet slot after the real work, until more projects are added
 grid.insertAdjacentHTML('beforeend', '<div class="card soon" aria-hidden="true"><div class="img"><span class="meta muted">More work soon</span></div></div>');

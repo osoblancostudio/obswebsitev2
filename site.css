@@ -101,7 +101,7 @@ section.block { padding: var(--s9) var(--margin) var(--s8); }
 .card .img i { position: absolute; inset: 0; }
 .card .img .ph { position: absolute; left: var(--s3); bottom: var(--s3); color: rgba(18, 19, 21, 0.38); }
 .card.dark .img .ph { color: rgba(236, 230, 218, 0.45); }
-.card .cap { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s2) 0 var(--s5); }
+.card .cap { display: flex; justify-content: space-between; gap: var(--s3); padding: var(--s2) var(--s4) var(--s5) 0; }
 .card.hide, .row.hide { display: none; }
 .card.soon .img { display: flex; align-items: center; justify-content: center; background: none; border: 1px solid var(--line); }
 .rows .row.soon { pointer-events: none; }
